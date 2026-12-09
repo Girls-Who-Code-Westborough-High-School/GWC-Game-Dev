@@ -1,0 +1,458 @@
+:: StoryTitle
+Test GWC Game
+
+
+:: StoryData
+{
+  "ifid": "6DE92AD2-9D4A-4EA0-A7E4-4E05A8AEA2B2",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Untitled Passage",
+  "zoom": 1
+}
+
+
+:: Untitled Passage {"position":"800,325","size":"100,100"}
+Text
+
+
+:: StoryStylesheet [stylesheet]
+/* ═══════════════════════════════════════════════
+   UNIT 094 — SUGARCUBE 2
+   Persistent AI sensor interface
+   ═══════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+
+  --background: #060a0d;
+  --text: #cbd6d8;
+  --accent: #9ac7c0;
+  --muted: #819d9e;
+  --line: #426361;
+  --warning: #d5af7d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  color: var(--text);
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #111e23 0%,
+      #090f14 45%,
+      var(--background) 85%
+    );
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.85;
+
+  /* A brief loss of display brightness every n seconds. */
+  animation: display-flicker 3.9s linear infinite;
+}
+
+\::selection {
+  color: #effffb;
+  background: #355b55;
+}
+
+/* ── REMOVE DEFAULT SIDEBAR ─────────────────── */
+
+#ui-bar {
+  display: none;
+}
+
+/* ── OPEN STORY AREA ────────────────────────── */
+
+#story {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 36px 130px;
+}
+
+#passages {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.passage {
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: inherit;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.passage p {
+  margin: 0 0 1.5em;
+}
+
+.passage h1,
+.passage h2,
+.passage h3 {
+  margin: 0 0 24px;
+
+  color: #e0edeb;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+}
+
+.passage h1 {
+  font-size: 32px;
+}
+
+.passage h2 {
+  font-size: 26px;
+}
+
+.passage h3 {
+  font-size: 21px;
+}
+
+/* ── CORNER LABELS ──────────────────────────── */
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: 100;
+
+  padding: 12px 16px;
+
+  color: var(--muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: normal;
+  line-height: 1.8;
+  letter-spacing: 0.15em;
+  white-space: pre;
+
+  pointer-events: none;
+}
+
+/* Top-left: sensor identity. */
+body::before {
+  content: "UNIT 094 / SENSOR ARRAY";
+
+  top: 26px;
+  left: 26px;
+
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+/* Bottom-right: decorative connection readout. */
+body::after {
+  content: "REMOTE LINK / ESTABLISHED\A AWAITING HUMAN DIRECTIVE";
+
+  right: 26px;
+  bottom: 26px;
+
+  text-align: right;
+
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── SENSOR FRAME AND SCAN LINES ────────────── */
+
+/* Persistent overlay, outside the story passages. */
+html::after {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+
+  background:
+    /* Top-right corner */
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) right 26px top 26px / 34px 1px no-repeat,
+
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) right 26px top 26px / 1px 34px no-repeat,
+
+    /* Bottom-left corner */
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) left 26px bottom 26px / 34px 1px no-repeat,
+
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) left 26px bottom 26px / 1px 34px no-repeat,
+
+    /* Fine horizontal screen texture */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.16) 3px,
+      rgba(0, 0, 0, 0.16) 4px
+    );
+
+  /* Dark edges give the screen depth. */
+  box-shadow:
+    inset 0 0 100px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* ── MOVING SENSOR BAND ─────────────────────── */
+
+/* A soft band crosses the display every 14 seconds.
+   It does not move or distort the story text. */
+html::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+  z-index: 91;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(135, 190, 177, 0.015) 30%,
+      rgba(135, 190, 177, 0.055) 70%,
+      rgba(135, 190, 177, 0.09) 98%,
+      transparent 100%
+    );
+
+  background-size: 100% 150px;
+  background-repeat: no-repeat;
+  background-position: center -180px;
+
+  animation: sensor-sweep 14s linear infinite;
+}
+
+@keyframes sensor-sweep {
+  from {
+    background-position: center -180px;
+  }
+
+  to {
+    background-position: center calc(100vh + 180px);
+  }
+}
+
+/* ── OCCASIONAL DISPLAY FLICKER ──────────────── */
+
+/* One short disturbance near the end of each cycle.
+   Brightness only drops; there are no white flashes. */
+@keyframes display-flicker {
+  0%, 89%, 96%, 100% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.65;
+  }
+
+  91% {
+    opacity: 0.92;
+  }
+
+  92%, 93% {
+    opacity: 0.75;
+  }
+}
+
+/* ── LINKS ──────────────────────────────────── */
+
+.passage a {
+  color: var(--accent);
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(154, 199, 192, 0.3);
+
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.passage a:hover {
+  color: #d6eee8;
+  border-bottom-color: var(--accent);
+}
+
+.passage a.link-broken {
+  color: #dd9898;
+  border-bottom-color: #815454;
+}
+
+/* ── BUTTONS ───────────────────────────────── */
+
+.passage button {
+  padding: 11px 18px;
+
+  color: var(--accent);
+  background: #101c20;
+
+  border: 1px solid var(--line);
+  border-radius: 2px;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.passage button:hover {
+  background: #1a2c30;
+  border-color: var(--accent);
+}
+
+.passage button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.passage a:focus-visible,
+.passage button:focus-visible {
+  outline: 2px solid var(--warning);
+  outline-offset: 5px;
+}
+
+/* ── OPTIONAL PASSAGE STYLES ────────────────── */
+
+/* Example:
+   <p class="system-text">Signal unresolved.</p> */
+.system-text {
+  color: var(--muted);
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+}
+
+/* Example:
+   <p class="warning-text">Sample contaminated.</p> */
+.warning-text {
+  color: var(--warning);
+
+  border-left: 1px solid var(--warning);
+  padding-left: 16px;
+}
+
+/* Optional command-style choice layout:
+   <div class="choices">
+   [[Inspect the signal->Signal]]
+   [[Return to the ship->Ship]]
+   </div> */
+.choices {
+  margin-top: 32px;
+}
+
+.passage .choices a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0;
+  padding: 6px 0;
+
+  border-bottom: none;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.choices a::before {
+  content: "> ";
+  color: var(--muted);
+}
+
+.choices br {
+  display: none;
+}
+
+/* ── MEDIA ─────────────────────────────────── */
+
+.passage img,
+.passage video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 26px 0;
+}
+
+.passage audio {
+  display: block;
+  width: 100%;
+  margin: 26px 0;
+}
+
+/* ── SMALLER SCREENS ────────────────────────── */
+
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+
+  #story {
+    padding: 110px 26px 120px;
+  }
+
+  body::before,
+  body::after {
+    padding: 9px 11px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  body::before {
+    top: 14px;
+    left: 14px;
+  }
+
+  body::after {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* ── REDUCED MOTION ─────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  html::before {
+    animation: none;
+  }
+
+  html::before {
+    display: none;
+  }
+
+  .passage a,
+  .passage button {
+    transition: none;
+  }
+}
