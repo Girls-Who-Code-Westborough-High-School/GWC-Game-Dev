@@ -12,7 +12,7 @@ Test GWC Game
 }
 
 
-:: Connection Failed {"position":"275,25","size":"100,100"}
+:: Connection Failed {"position":"375,25","size":"100,100"}
 <<nobr>>
 <p class="system-text">CONNECTION FAILED / SOURCE UNREACHABLE</p>
 
@@ -26,7 +26,10 @@ Test GWC Game
 <<timed 4s>>
   <div class="archive-record">
     ARCHIVE CLOSED<br>
-    YEAR 0000 / DEPARTURE CALENDAR<br>
+    <div class="year-marker year-loss">
+  <span class="year-number">YEAR 0000</span>
+  <span class="year-calendar">DEPARTURE CALENDAR</span>
+</div>
     FINAL CONTACT WITH EARTH
   </div>
 <</timed>>
@@ -37,6 +40,30 @@ Test GWC Game
   </div>
 <</timed>>
 
+<</nobr>>
+
+
+:: Earth Description {"position":"275,25","size":"100,100"}
+<<nobr>>
+<section class="earth-record">
+
+  <p class="earth-label">
+    EARTH / LAST RECORDED IMAGE
+  </p>
+
+  <div class="earth-description">
+    <p>
+      <<type 45ms element "span">>Earth is all but uninhabitable, with the blazing light of a sun many times its size beating down on dead land. The green has morphed into ugly shades of brown, the mud and sand littered with white.<</type>>
+    </p>
+  </div>
+
+  <div class="choices earth-continue">
+    <<type 1ms start 0ms>>
+      [[Check the transmission->Connection Failed]]
+    <</type>>
+  </div>
+
+</section>
 <</nobr>>
 
 
@@ -56,7 +83,7 @@ Test GWC Game
     <p class="feed-detail"></p>
 
     <div class="retry-choice choices" hidden>
-      [[Retry connection->Connection Failed]]
+      [[Retry connection->Earth Description]]
     </div>
   </div>
 
@@ -99,51 +126,19 @@ Test GWC Game
 <</nobr>>
 
 
-:: Mission Briefing {"position":"375,125","size":"100,100"}
+:: Mission Briefing {"position":"475,125","size":"100,100"}
+
+
+
+:: Reactivation {"position":"375,125","size":"100,100"}
 <<nobr>>
 <div class="evac-intro">
 
-  <p class="evac-label">
-    YEAR 0013 / DEPARTURE CALENDAR
-  </p>
-
-  <<timed 1s>>
-    <h1 class="evac-heading">SURVEY UNIT 094</h1>
-
-    <p class="status-complete">REACTIVATED</p>
-  <</timed>>
-
-  <div class="evac-message">
-    <<timed 3s>>
-      <div class="transmission">
-        <span class="voice"><<type 45ms>>“We’ve found another planet.”<</type>></span>
-      </div>
-    <</timed>>
-
-    <<timed 5.5s>>
-      <div class="transmission">
-        <span class="voice"><<type 45ms>>“Before we wake the passengers, we need you to look.”<</type>></span>
-      </div>
-    <</timed>>
-  </div>
-
-  <<timed 9s>>
-    <div class="choices">
-      [[Begin surface survey->Story Start]]
-    </div>
-  <</timed>>
-
+<div class="year-marker year-present">
+  <span class="year-number">YEAR 0018</span>
+  <span class="year-calendar">DEPARTURE CALENDAR</span>
+  <span class="year-elapsed">18 YEARS SINCE FINAL CONTACT</span>
 </div>
-<</nobr>>
-
-
-:: Reactivation {"position":"275,125","size":"100,100"}
-<<nobr>>
-<div class="evac-intro">
-
-  <p class="evac-label">
-    YEAR 0013 / DEPARTURE CALENDAR
-  </p>
 
   <<timed 1s>>
     <h1 class="evac-heading">SURVEY UNIT 094</h1>
@@ -173,10 +168,6 @@ Test GWC Game
 
 </div>
 <</nobr>>
-
-
-:: Story Start {"position":"375,225","size":"100,100"}
-
 
 
 :: StoryScript [script]
@@ -1113,4 +1104,100 @@ html::before {
   font-size: 12px;
   line-height: 2;
   letter-spacing: 0.08em;
+}
+/* =====================================
+       Earth Description scene
+   ===================================== */
+
+/* Earth archive scene */
+.earth-record {
+  padding-top: 30px;
+}
+
+.passage .earth-label {
+  margin: 0 0 32px;
+
+  color: var(--muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+}
+
+.earth-description {
+  border-left: 1px solid var(--line);
+  padding: 4px 0 4px 26px;
+}
+
+.passage .earth-description p {
+  margin: 0;
+
+  color: #d6dfdf;
+  font-size: 21px;
+  line-height: 1.9;
+}
+
+.earth-continue {
+  margin-top: 50px;
+}
+
+@media (max-width: 600px) {
+  .earth-description {
+    padding-left: 18px;
+  }
+
+  .passage .earth-description p {
+    font-size: 18px;
+  }
+}
+
+/* ===================
+    Yr format
+  ====================== */
+
+/* Large timeline markers */
+.year-marker {
+  margin: 30px 0 46px;
+  padding-left: 20px;
+  border-left: 2px solid currentColor;
+
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.year-number {
+  display: block;
+
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.year-calendar {
+  display: block;
+  margin-top: 10px;
+
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+}
+
+.year-elapsed {
+  display: block;
+  margin-top: 18px;
+
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+}
+
+/* Earth’s final contact */
+.year-loss {
+  color: #e5928a;
+}
+
+/* The present-day mission */
+.year-present {
+  color: #b1ddd5;
 }
