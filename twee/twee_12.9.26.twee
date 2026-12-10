@@ -1,0 +1,1116 @@
+:: StoryTitle
+Test GWC Game
+
+
+:: StoryData
+{
+  "ifid": "6DE92AD2-9D4A-4EA0-A7E4-4E05A8AEA2B2",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Intro Hook",
+  "zoom": 1
+}
+
+
+:: Connection Failed {"position":"275,25","size":"100,100"}
+<<nobr>>
+<p class="system-text">CONNECTION FAILED / SOURCE UNREACHABLE</p>
+
+<img src="images/earth-last-frame.png"
+     alt="The evacuation platform in the last clear frame before the feed failed.">
+
+<div class="transmission">
+  <span class="voice"><<type 45ms>>“Wait. There are still people down here.”<</type>></span>
+</div>
+
+<<timed 4s>>
+  <div class="archive-record">
+    ARCHIVE CLOSED<br>
+    YEAR 0000 / DEPARTURE CALENDAR<br>
+    FINAL CONTACT WITH EARTH
+  </div>
+<</timed>>
+
+<<timed 7s>>
+  <div class="choices">
+    [[Exit archive->Reactivation]]
+  </div>
+<</timed>>
+
+<</nobr>>
+
+
+:: EarthFeed {"position":"175,25","size":"100,100"}
+<<nobr>>
+<div class="earth-scene">
+
+  <div class="feed-shade"></div>
+
+  <div class="transmission">
+    <span class="voice"><<type 45ms>>“Keep the channel open. Another transport is—”<</type>></span>
+  </div>
+
+  <div class="feed-loss" hidden>
+    <h1 class="feed-status">SIGNAL LOST</h1>
+
+    <p class="feed-detail"></p>
+
+    <div class="retry-choice choices" hidden>
+      [[Retry connection->Connection Failed]]
+    </div>
+  </div>
+
+</div>
+<</nobr>>
+
+
+:: Intro Hook {"position":"75,25","size":"100,100"}
+<<nobr>>
+<div class="evac-intro">
+
+  <p class="evac-label">AUTOMATED EVACUATION SYSTEM</p>
+
+  <h1 class="evac-heading">Final departure check.</h1>
+
+  <div class="evac-status">
+    <<timed 1s>>
+      <span class="status-label">EVACUATION STATUS</span>
+      <span class="status-complete">COMPLETE</span>
+    <</timed>>
+  </div>
+
+  <div class="evac-message">
+    <<timed 3s>>
+      <div class="transmission">
+        <span class="voice"><<type 45ms>>“Wait. There are still people down here.”<</type>></span>
+      </div>
+    <</timed>>
+  </div>
+
+<div class="choices">
+  <<timed 5.5s>>
+    <<link "Access visual feed" "EarthFeed">>
+      <<run setup.startEarthFeed()>>
+    <</link>>
+  <</timed>>
+</div>
+
+</div>
+<</nobr>>
+
+
+:: Mission Briefing {"position":"375,125","size":"100,100"}
+<<nobr>>
+<div class="evac-intro">
+
+  <p class="evac-label">
+    YEAR 0013 / DEPARTURE CALENDAR
+  </p>
+
+  <<timed 1s>>
+    <h1 class="evac-heading">SURVEY UNIT 094</h1>
+
+    <p class="status-complete">REACTIVATED</p>
+  <</timed>>
+
+  <div class="evac-message">
+    <<timed 3s>>
+      <div class="transmission">
+        <span class="voice"><<type 45ms>>“We’ve found another planet.”<</type>></span>
+      </div>
+    <</timed>>
+
+    <<timed 5.5s>>
+      <div class="transmission">
+        <span class="voice"><<type 45ms>>“Before we wake the passengers, we need you to look.”<</type>></span>
+      </div>
+    <</timed>>
+  </div>
+
+  <<timed 9s>>
+    <div class="choices">
+      [[Begin surface survey->Story Start]]
+    </div>
+  <</timed>>
+
+</div>
+<</nobr>>
+
+
+:: Reactivation {"position":"275,125","size":"100,100"}
+<<nobr>>
+<div class="evac-intro">
+
+  <p class="evac-label">
+    YEAR 0013 / DEPARTURE CALENDAR
+  </p>
+
+  <<timed 1s>>
+    <h1 class="evac-heading">SURVEY UNIT 094</h1>
+
+    <p class="status-complete">REACTIVATED</p>
+  <</timed>>
+
+  <div class="evac-message">
+    <<timed 3s>>
+      <div class="transmission">
+        <span class="voice"><<type 45ms>>“We’ve found another planet.”<</type>></span>
+      </div>
+    <</timed>>
+
+    <<timed 5.5s>>
+      <div class="transmission">
+        <span class="voice"><<type 45ms>>“Before we wake the passengers, we need you to look.”<</type>></span>
+      </div>
+    <</timed>>
+  </div>
+
+  <<timed 9s>>
+    <div class="choices">
+      [[Begin surface survey->Mission Briefing]]
+    </div>
+  <</timed>>
+
+</div>
+<</nobr>>
+
+
+:: Story Start {"position":"375,225","size":"100,100"}
+
+
+
+:: StoryScript [script]
+/* ==================================
+   EarthFeed vid
+   ================================== */
+(function () {
+  const video = document.createElement("video");
+
+  video.src = "videos/earth-feed.mp4";
+  video.className = "earth-video";
+  video.preload = "auto";
+  video.playsInline = true;
+  video.controls = true;
+
+  let currentScene = null;
+  let timers = [];
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  /* Start playback directly from the player's click. */
+  setup.startEarthFeed = function () {
+    clearTimers();
+
+    video.currentTime = 0;
+    video.muted = false;
+    video.volume = 1;
+
+    video.play().then(function () {
+      video.controls = false;
+    }).catch(function () {
+      video.controls = true;
+    });
+  };
+
+  /* When the footage ends, show the signal-loss sequence. */
+  video.addEventListener("ended", function () {
+    if (!currentScene) return;
+
+    const scene = currentScene;
+    const panel = scene.querySelector(".feed-loss");
+    const detail = scene.querySelector(".feed-detail");
+    const retry = scene.querySelector(".retry-choice");
+
+    scene.classList.add("feed-disconnected");
+    panel.hidden = false;
+
+    timers.push(setTimeout(function () {
+      detail.textContent = "RECONNECTING…";
+    }, 1000));
+
+    timers.push(setTimeout(function () {
+      detail.textContent = "NO RESPONSE";
+      retry.hidden = false;
+    }, 3500));
+  });
+
+  /* Insert the playing video into EarthFeed. */
+  $(document).on(":passagedisplay", function (event) {
+    if (event.detail.passage.name !== "EarthFeed") return;
+
+    currentScene =
+      event.detail.content.querySelector(".earth-scene");
+
+    if (currentScene) {
+      currentScene.prepend(video);
+    }
+  });
+
+  /* Clean up when navigating between passages. */
+  $(document).on(":passageinit", function (event) {
+    clearTimers();
+    currentScene = null;
+
+    if (event.detail.passage.name !== "EarthFeed") {
+      video.pause();
+    }
+  });
+}());
+
+:: StoryStylesheet [stylesheet]
+/* ═══════════════════════════════════════════════
+   UNIT 094 — SUGARCUBE 2
+   Persistent AI sensor interface
+   ═══════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+
+  --background: #060a0d;
+  --text: #cbd6d8;
+  --accent: #9ac7c0;
+  --muted: #819d9e;
+  --line: #426361;
+  --warning: #d5af7d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  color: var(--text);
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #111e23 0%,
+      #090f14 45%,
+      var(--background) 85%
+    );
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.85;
+
+  /* A brief loss of display brightness every n seconds. */
+  animation: display-flicker 3.9s linear infinite;
+}
+
+\::selection {
+  color: #effffb;
+  background: #355b55;
+}
+
+/* ── REMOVE DEFAULT SIDEBAR ─────────────────── */
+
+#ui-bar {
+  display: none;
+}
+
+/* ── OPEN STORY AREA ────────────────────────── */
+
+#story {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 36px 130px;
+}
+
+#passages {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.passage {
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: inherit;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.passage p {
+  margin: 0 0 1.5em;
+}
+
+.passage h1,
+.passage h2,
+.passage h3 {
+  margin: 0 0 24px;
+
+  color: #e0edeb;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+}
+
+.passage h1 {
+  font-size: 32px;
+}
+
+.passage h2 {
+  font-size: 26px;
+}
+
+.passage h3 {
+  font-size: 21px;
+}
+
+/* ── CORNER LABELS ──────────────────────────── */
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: 100;
+
+  padding: 12px 16px;
+
+  color: var(--muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: normal;
+  line-height: 1.8;
+  letter-spacing: 0.15em;
+  white-space: pre;
+
+  pointer-events: none;
+}
+
+/* Top-left: sensor identity. */
+body::before {
+  content: "UNIT 094 / SENSOR ARRAY";
+
+  top: 26px;
+  left: 26px;
+
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+/* Bottom-right: decorative connection readout. */
+body::after {
+  content: "REMOTE LINK / ESTABLISHED\A AWAITING HUMAN DIRECTIVE";
+
+  right: 26px;
+  bottom: 26px;
+
+  text-align: right;
+
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── SENSOR FRAME AND SCAN LINES ────────────── */
+
+/* Persistent overlay, outside the story passages. */
+html::after {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+
+  background:
+    /* Top-right corner */
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) right 26px top 26px / 34px 1px no-repeat,
+
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) right 26px top 26px / 1px 34px no-repeat,
+
+    /* Bottom-left corner */
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) left 26px bottom 26px / 34px 1px no-repeat,
+
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) left 26px bottom 26px / 1px 34px no-repeat,
+
+    /* Fine horizontal screen texture */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.16) 3px,
+      rgba(0, 0, 0, 0.16) 4px
+    );
+
+  /* Dark edges give the screen depth. */
+  box-shadow:
+    inset 0 0 100px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* ── MOVING SENSOR BAND ─────────────────────── */
+
+/* A soft band crosses the display every 14 seconds.
+   It does not move or distort the story text. */
+html::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+  z-index: 91;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(135, 190, 177, 0.015) 30%,
+      rgba(135, 190, 177, 0.055) 70%,
+      rgba(135, 190, 177, 0.09) 98%,
+      transparent 100%
+    );
+
+  background-size: 100% 150px;
+  background-repeat: no-repeat;
+  background-position: center -180px;
+
+  animation: sensor-sweep 14s linear infinite;
+}
+
+@keyframes sensor-sweep {
+  from {
+    background-position: center -180px;
+  }
+
+  to {
+    background-position: center calc(100vh + 180px);
+  }
+}
+
+/* ── OCCASIONAL DISPLAY FLICKER ──────────────── */
+
+/* One short disturbance near the end of each cycle.
+   Brightness only drops; there are no white flashes. */
+@keyframes display-flicker {
+  0%, 89%, 96%, 100% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.65;
+  }
+
+  91% {
+    opacity: 0.92;
+  }
+
+  92%, 93% {
+    opacity: 0.75;
+  }
+}
+
+/* ── LINKS ──────────────────────────────────── */
+
+.passage a {
+  color: var(--accent);
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(154, 199, 192, 0.3);
+
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.passage a:hover {
+  color: #d6eee8;
+  border-bottom-color: var(--accent);
+}
+
+.passage a.link-broken {
+  color: #dd9898;
+  border-bottom-color: #815454;
+}
+
+/* ── BUTTONS ───────────────────────────────── */
+
+.passage button {
+  padding: 11px 18px;
+
+  color: var(--accent);
+  background: #101c20;
+
+  border: 1px solid var(--line);
+  border-radius: 2px;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.passage button:hover {
+  background: #1a2c30;
+  border-color: var(--accent);
+}
+
+.passage button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.passage a:focus-visible,
+.passage button:focus-visible {
+  outline: 2px solid var(--warning);
+  outline-offset: 5px;
+}
+
+/* ── OPTIONAL PASSAGE STYLES ────────────────── */
+
+/* Example:
+   <p class="system-text">Signal unresolved.</p> */
+.system-text {
+  color: var(--muted);
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+}
+
+/* Example:
+   <p class="warning-text">Sample contaminated.</p> */
+.warning-text {
+  color: var(--warning);
+
+  border-left: 1px solid var(--warning);
+  padding-left: 16px;
+}
+
+/* Optional command-style choice layout:
+   <div class="choices">
+   [[Inspect the signal->Signal]]
+   [[Return to the ship->Ship]]
+   </div> */
+.choices {
+  margin-top: 32px;
+}
+
+.passage .choices a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0;
+  padding: 6px 0;
+
+  border-bottom: none;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.choices a::before {
+  content: "> ";
+  color: var(--muted);
+}
+
+.choices br {
+  display: none;
+}
+
+/* ── MEDIA ─────────────────────────────────── */
+
+.passage img,
+.passage video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 26px 0;
+}
+
+.passage audio {
+  display: block;
+  width: 100%;
+  margin: 26px 0;
+}
+
+/* ── SMALLER SCREENS ────────────────────────── */
+
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+
+  #story {
+    padding: 110px 26px 120px;
+  }
+
+  body::before,
+  body::after {
+    padding: 9px 11px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  body::before {
+    top: 14px;
+    left: 14px;
+  }
+
+  body::after {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* ── REDUCED MOTION ─────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  html::before {
+    animation: none;
+  }
+
+  html::before {
+    display: none;
+  }
+
+  .passage a,
+  .passage button {
+    transition: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Text styling & stuff
+   ═══════════════════════════════════════════════ */
+
+/* Incoming voice transmission */
+.transmission {
+  margin: 28px 0;
+  padding: 12px 18px;
+
+  border-left: 2px solid #b58c61;
+  color: #dfbd95;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Small label above the dialogue */
+.transmission::before {
+  content: "▶ INCOMING AUDIO / TRANSCRIPT";
+  display: block;
+  margin-bottom: 10px;
+
+  color: #a38d75;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+/* Only the dialogue glitches */
+.transmission .voice {
+  display: inline-block;
+  animation: transmission-glitch 7s linear infinite;
+}
+
+@keyframes transmission-glitch {
+  0%, 91%, 96%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: none;
+  }
+
+  92% {
+    opacity: 0.65;
+    transform: translateX(-1px);
+    text-shadow: 1px 0 #667e83;
+  }
+
+  93% {
+    opacity: 1;
+    transform: translateX(1px);
+  }
+
+  94% {
+    opacity: 0.8;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transmission .voice {
+    animation: none;
+  }
+}/* Incoming voice transmission */
+.transmission {
+  margin: 28px 0;
+  padding: 12px 18px;
+
+  border-left: 2px solid #b58c61;
+  color: #dfbd95;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Small label above the dialogue */
+.transmission::before {
+  content: "▶ INCOMING AUDIO / TRANSCRIPT";
+  display: block;
+  margin-bottom: 10px;
+
+  color: #a38d75;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+/* Only the dialogue glitches */
+.transmission .voice {
+  display: inline-block;
+  animation: transmission-glitch 7s linear infinite;
+}
+
+@keyframes transmission-glitch {
+  0%, 91%, 96%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: none;
+  }
+
+  92% {
+    opacity: 0.65;
+    transform: translateX(-1px);
+    text-shadow: 1px 0 #667e83;
+  }
+
+  93% {
+    opacity: 1;
+    transform: translateX(1px);
+  }
+
+  94% {
+    opacity: 0.8;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transmission .voice {
+    animation: none;
+  }
+}
+
+/* ===============================================
+   First scene btw
+   =============================================== */
+
+/* ── OPENING SCREEN ────────────────────────── */
+
+.evac-intro {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: clamp(20px, 7vh, 90px);
+}
+
+.evac-label {
+  color: #819d9e;
+
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+/* More prominent than the small system label. */
+.evac-intro .evac-heading {
+  margin: 16px 0 40px;
+
+  color: #dce6e5;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Reserve space so delayed content doesn't
+   shove the rest of the interface downward. */
+.evac-status {
+  min-height: 70px;
+  margin-bottom: 30px;
+
+  font-family: Consolas, monospace;
+}
+
+.status-label {
+  display: block;
+
+  color: #819d9e;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.status-complete {
+  display: block;
+  margin-top: 6px;
+
+  color: #9ac7c0;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+.evac-message {
+  min-height: 150px;
+}
+
+.evac-intro .transmission {
+  margin: 0;
+}
+
+/* Only this scene gets this label. */
+.evac-intro .transmission::before {
+  content: "▶ INCOMING TRANSMISSION / SURFACE";
+}
+
+.evac-intro .choices {
+  margin-top: 20px;
+}
+
+/* ═══════════════════════════════════════════════
+   EARTH FEED SCENE
+   ═══════════════════════════════════════════════ */
+
+/* Fill the browser screen.
+   The overall theme's corner indicators stay above it. */
+.earth-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+
+  overflow: hidden;
+  background: #000;
+}
+
+/* ── VIDEO ──────────────────────────────────── */
+
+.earth-scene .earth-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+
+  /* Fill the screen without stretching.
+     Edges may be cropped. */
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── SHADING ────────────────────────────────── */
+
+.earth-scene .feed-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.15) 0%,
+      transparent 35%,
+      rgba(0, 0, 0, 0.45) 65%,
+      rgba(0, 0, 0, 0.9) 100%
+    );
+
+  pointer-events: none;
+}
+
+/* ── TRANSMISSION ───────────────────────────── */
+
+.earth-scene .transmission {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+
+  width: min(680px, 85vw);
+  margin: 0;
+  padding: 12px 18px;
+
+  border-left: 2px solid #b58c61;
+  background: rgba(6, 10, 13, 0.65);
+  color: #dfbd95;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.8;
+
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Reuse the incoming transmission label. */
+.earth-scene .transmission::before {
+  content: "▶ INCOMING AUDIO / TRANSCRIPT";
+
+  display: block;
+  margin-bottom: 10px;
+
+  color: #b9a48c;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+}
+
+/* The voice text has its own subtle signal glitch.
+   A separate animation name avoids changing
+   transmissions in other scenes. */
+.earth-scene .transmission .voice {
+  display: inline-block;
+  max-width: 100%;
+
+  animation: earth-voice-glitch 7s linear infinite;
+}
+
+@keyframes earth-voice-glitch {
+  0%, 91%, 96%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 2px 8px #000;
+  }
+
+  92% {
+    opacity: 0.65;
+    transform: translateX(-1px);
+    text-shadow: 1px 0 #667e83;
+  }
+
+  93% {
+    opacity: 1;
+    transform: translateX(1px);
+    text-shadow: -1px 0 #987b65;
+  }
+
+  94% {
+    opacity: 0.8;
+    transform: translateX(0);
+  }
+}
+
+/* ── SMALLER SCREENS ────────────────────────── */
+
+@media (max-width: 600px) {
+  .earth-scene .transmission {
+    width: calc(100% - 40px);
+    bottom: 18%;
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+
+  .earth-scene .transmission::before {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ── REDUCED MOTION ─────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .earth-scene .transmission .voice {
+    animation: none;
+  }
+}
+
+/* Signal-loss screen */
+.feed-loss {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+  background: #030607;
+
+  text-align: center;
+  font-family: Consolas, monospace;
+}
+
+/* Ensure hidden panels actually stay hidden. */
+.feed-loss[hidden],
+.retry-choice[hidden] {
+  display: none;
+}
+
+.passage .feed-status {
+  margin: 0;
+
+  color: #c7d3d2;
+  font-family: Consolas, monospace;
+  font-size: clamp(24px, 5vw, 42px);
+  letter-spacing: 0.16em;
+}
+
+.feed-detail {
+  min-height: 24px;
+  margin: 18px 0 0;
+
+  color: #819d9e;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+.retry-choice {
+  margin-top: 30px;
+}
+
+/* Remove footage and dialogue when the feed dies. */
+.feed-disconnected .earth-video,
+.feed-disconnected .feed-shade,
+.feed-disconnected .transmission {
+  display: none;
+}
+
+/* Archive reveal in the following passage */
+.archive-record {
+  margin-top: 40px;
+  padding-top: 20px;
+
+  border-top: 1px solid #426361;
+  color: #819d9e;
+
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 2;
+  letter-spacing: 0.08em;
+}
