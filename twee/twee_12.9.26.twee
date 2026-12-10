@@ -12,7 +12,7 @@ Test GWC Game
 }
 
 
-:: Connection Failed {"position":"375,25","size":"100,100"}
+:: Connection Failed {"position":"400,25","size":"100,100"}
 <<nobr>>
 <p class="system-text">CONNECTION FAILED / SOURCE UNREACHABLE</p>
 
@@ -43,7 +43,24 @@ Test GWC Game
 <</nobr>>
 
 
-:: Earth Description {"position":"275,25","size":"100,100"}
+:: Credits & Sources {"position":"0,275","size":"100,100"}
+Created by
+Girls Who Code <> Westborough High School
+
+Music
+[credits]
+
+Sound effects
+[credits]
+
+Other assets
+[e.g. if made 3D models or smth]
+
+AI assistance
+ChatGPT, Gemini, Google Vids, and Codex assisted with portions of the images, videos, and code. GWC members selected, edited, and reviewed the material used in the final game.
+
+
+:: Earth Description {"position":"300,25","size":"100,100"}
 <<nobr>>
 <section class="earth-record">
 
@@ -67,7 +84,7 @@ Test GWC Game
 <</nobr>>
 
 
-:: EarthFeed {"position":"175,25","size":"100,100"}
+:: EarthFeed {"position":"200,25","size":"100,100"}
 <<nobr>>
 <div class="earth-scene">
 
@@ -91,7 +108,7 @@ Test GWC Game
 <</nobr>>
 
 
-:: Intro Hook {"position":"75,25","size":"100,100"}
+:: Intro Hook {"position":"100,25","size":"100,100"}
 <<nobr>>
 <div class="evac-intro">
 
@@ -126,11 +143,11 @@ Test GWC Game
 <</nobr>>
 
 
-:: Mission Briefing {"position":"475,125","size":"100,100"}
+:: Mission Briefing {"position":"500,125","size":"100,100"}
 
 
 
-:: Reactivation {"position":"375,125","size":"100,100"}
+:: Reactivation {"position":"400,125","size":"100,100"}
 <<nobr>>
 <div class="evac-intro">
 
@@ -168,6 +185,10 @@ Test GWC Game
 
 </div>
 <</nobr>>
+
+
+:: StoryInit {"position":"0,125","size":"100,100"}
+
 
 
 :: StoryScript [script]
