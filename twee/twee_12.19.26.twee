@@ -1,0 +1,4592 @@
+:: StoryTitle
+Test GWC Game
+
+
+:: StoryData
+{
+  "ifid": "6DE92AD2-9D4A-4EA0-A7E4-4E05A8AEA2B2",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Intro Hook",
+  "tag-colors": {
+    "finale": "blue"
+  },
+  "zoom": 0.6
+}
+
+
+:: Asterra Approach {"position":"1050,825","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<p class="system-text">NAVIGATION / NEXT CANDIDATE</p>
+
+<h1>A copper-colored point of light.</h1>
+
+<video controls autoplay muted playsinline>
+  <source src="videos/asterra-approach.mp4"
+          type="video/mp4">
+  Your browser does not support this video.
+</video>
+
+<p>
+The next candidate appears on the navigation display.
+A copper-colored planet turns slowly beneath its star.
+</p>
+
+<p>
+ASTERRA-33550336.
+Second planet from its star.
+One orbital year: approximately 340 Earth days.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “Less cloud cover this time.
+    Broad plains, scattered forests.
+    I'm not seeing much green.”
+  </span>
+</div>
+
+<p>
+On the display, Kepler's dense forests are replaced
+by long stretches of open land.
+At first glance, this world looks almost empty.
+</p>
+
+<p>
+Then the image sharpens.
+Thin green lines follow winding rivers across the plains.
+</p>
+
+<div class="survey-panel">
+  <h2>Unit 094 / preliminary observation</h2>
+
+  <p>
+    “Vegetation is concentrated near waterways.
+    Sparse coverage elsewhere does not establish
+    that the planet is unsuitable.
+    Surface investigation is required.”
+  </p>
+</div>
+
+<p>
+The ship begins its approach.
+This time, there is no wall of green to welcome you.
+Only land, water, and questions.
+</p>
+<</type>>
+
+<div class="choices">
+  [[Enter orbit->Asterra Arrival]]
+</div>
+<</nobr>>
+
+
+:: Asterra Arrival {"position":"1050,925","size":"100,100"}
+<<nobr>>
+<<if typeof $asterra === "undefined">>
+  <<set $asterra = {
+    energy: 3,
+    opened: [],
+    selected: "",
+    decision: "",
+    plan: ""
+  }>>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">ASTERRA-33550336 / ARRIVAL</p>
+
+<h1>Less familiar. Still a possibility.</h1>
+
+<div class="media-placeholder">
+  IMAGE / VIDEO PLACEHOLDER:
+  orbital view of copper-colored plains,
+  scattered forests, and winding rivers
+</div>
+
+<p>
+From orbit, broad plains stretch between low forests.
+Sunlight catches on a river that branches
+toward a chain of distant lakes.
+</p>
+
+<p>
+There is less vegetation than on Kepler.
+There is also far more visible land.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “We've marked a possible landing region near the rivers.
+    No crewed descent authorized.
+    Unit 094 goes first.”
+  </span>
+</div>
+
+<p>
+The probe separates from the ship.
+Its camera follows the river until the water
+disappears beneath scattered cloud.
+</p>
+
+<div class="survey-panel">
+  <h2>Unit 094 / mission reminder</h2>
+
+  <p>
+    “Orbital appearance is not a settlement assessment.
+    Food safety, atmospheric conditions,
+    seasonal weather, wildlife, and ground stability
+    remain unconfirmed.”
+  </p>
+</div>
+
+<p>
+You bring the settlement checklist back onto the screen.
+The questions have not changed.
+The answers might.
+</p>
+<</type>>
+
+<div class="choices">
+  [[Establish surface connection->Asterra Investigation]]
+</div>
+<</nobr>>
+
+
+:: Asterra Departure {"position":"1050,1450","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<p class="system-text">MISSION CONTROL / CANDIDATE REVIEW</p>
+
+<h1>Hope enters the record.</h1>
+
+<<if $asterra.decision === "trial">>
+
+  <p>
+    Before the ship moves on, the shuttle retrieves
+    all twelve volunteers.
+    The habitat remains sealed below,
+    its instruments continuing their watch.
+  </p>
+
+  <p>
+    Asterra's file receives a new heading:
+    RETURN CANDIDATE.
+  </p>
+
+  <p>
+    The trial has given you a place worth considering.
+    It has not answered every question about living there.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “We'll leave the instruments running.
+      If we come back, we'll have a longer record.”
+    </span>
+  </div>
+
+<<else>>
+
+  <p>
+    Asterra's file closes without a surface trial.
+    The observations remain.
+    The unanswered questions remain with them.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “Archive preserved.
+      We can review the candidate again
+      after the next survey.”
+    </span>
+  </div>
+
+<</if>>
+
+<p>
+A new point appears on the navigation display.
+Farther from familiar colors.
+Beneath the light of a faint red star.
+</p>
+
+<p>
+VESPERA-9.
+</p>
+
+<div class="survey-panel">
+  <h2>Unit 094 / next survey</h2>
+
+  <p>
+    “Preliminary orbital scans indicate exposed mineral
+    formations. Resource availability may justify
+    further investigation.”
+  </p>
+</div>
+
+<div class="transmission">
+  <span class="voice">
+    “Resources would help.
+    But we're looking for somewhere people can live.
+    Keep both questions on the screen.”
+  </span>
+</div>
+
+<p>
+You open a new survey file.
+The machine prepares to measure another world.
+</p>
+<</type>>
+
+<div class="choices">
+  [[Approach Vespera-9->Vespera Approach]]
+</div>
+<</nobr>>
+
+
+:: Asterra Investigation {"position":"1050,1025","size":"100,100"}
+<<nobr>>
+<<if typeof $asterra === "undefined">>
+  <<set $asterra = {
+    energy: 3,
+    opened: [],
+    selected: "",
+    decision: "",
+    plan: ""
+  }>>
+<</if>>
+
+<<if $asterra.decision !== "">>
+  <<goto "Asterra Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">
+  ASTERRA-33550336 / SURFACE CONNECTION ESTABLISHED
+</p>
+
+<h1>The grass bends. Then rises.</h1>
+
+<p>
+For a moment, nothing moves except the wind.
+It travels through the grass in long, pale waves,
+bending each stem before letting it rise again.
+</p>
+
+<p>
+The river is a silver line beyond the plain.
+There are no towers of leaves here.
+No forest to hide the ground.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “Surface link established.
+    Unit 094 is awaiting your instructions.”
+  </span>
+</div>
+
+<p class="battery-readout">
+  BATTERY REMAINING:
+  <strong><<print $asterra.energy>> / 3</strong>
+</p>
+
+<<if $asterra.energy === 0>>
+  <p class="warning-text">
+    Battery depleted.
+    Downloaded files remain available.
+    Unopened categories remain unknown.
+  </p>
+<<else>>
+  <p>
+    Five categories.
+    Three charges.
+    Choose what the machine should investigate.
+  </p>
+<</if>>
+<</type>>
+
+<<for _key range setup.asterraOrder>>
+  <<capture _key>>
+    <div class="survey-panel">
+      <<type 35ms>>
+        <h2><<print setup.asterraReports[_key].title>></h2>
+      <</type>>
+
+      <<if $asterra.opened.includes(_key)>>
+
+        <<link "Reopen file — free">>
+          <<run setup.openAsterraReport(_key)>>
+          <<goto "Asterra Report">>
+        <</link>>
+
+      <<elseif $asterra.energy > 0>>
+
+        <<link "Retrieve file — 1 charge">>
+          <<if setup.openAsterraReport(_key)>>
+            <<goto "Asterra Report">>
+          <</if>>
+        <</link>>
+
+      <<else>>
+
+        <<type 35ms>>
+          <p class="system-text">NOT RETRIEVED / UNKNOWN</p>
+        <</type>>
+
+      <</if>>
+    </div>
+  <</capture>>
+<</for>>
+
+<details>
+  <summary>Review settlement checklist</summary>
+  <<include "Settlement Checklist">>
+</details>
+
+<div class="choices">
+  [[Review findings and decide->Asterra Review]]
+</div>
+<</nobr>>
+
+
+:: Asterra Leave {"position":"1112.5,1250","size":"100,100"}
+<<nobr>>
+<<if $asterra.decision !== "">>
+  <<goto "Asterra Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">HUMAN AUTHORIZATION REQUIRED</p>
+
+<h1>A world you may never walk upon.</h1>
+
+<p>
+The proposed landing site remains marked on the screen.
+A small circle beside a bend in the river.
+</p>
+
+<p>
+You can leave it there.
+A coordinate in an archive.
+A place that might have been.
+</p>
+
+<p>
+No volunteers will descend.
+The ship will preserve its trial supplies
+and continue to the next candidate.
+</p>
+
+<p>
+Leaving does not prove Asterra is uninhabitable.
+It means you are choosing not to test it now.
+</p>
+<</type>>
+
+<div class="choices">
+  <<link "Authorize departure without a trial">>
+    <<set $asterra.decision = "leave">>
+    <<goto "Asterra Outcome">>
+  <</link>>
+
+  [[Return without authorizing->Asterra Review]]
+</div>
+<</nobr>>
+
+
+:: Asterra Outcome {"position":"1050,1350","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<<if $asterra.decision === "trial">>
+
+  <p class="system-text">ASTERRA-33550336 / TRIAL DAY 01</p>
+
+  <h1>The first light stays.</h1>
+
+  <p>
+    The deployment checks pass.
+    The landing craft descends through thin cloud
+    and settles onto the plain.
+  </p>
+
+  <p>
+    This time, the ground holds.
+  </p>
+
+  <p>
+    By evening, a small sealed habitat stands above the river.
+    Its windows shine against the darkening grass.
+    For the first time, the light below belongs to people.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “All twelve accounted for.
+      Habitat pressure stable.
+      Beginning the first test cycle.”
+    </span>
+  </div>
+
+  <p class="system-text">TRIAL DAY 08</p>
+
+  <p>
+    The reports arrive in small pieces.
+    A foundation that has not shifted.
+    A treatment system producing usable water.
+    A sheltered growing tray beneath an artificial lamp.
+  </p>
+
+  <p>
+    No single message says that humanity is saved.
+    Together, they say that the trial can continue.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “We're still using suits outside.
+      Still testing the local organisms.
+      But the shelter is holding,
+      and nobody has needed evacuation.”
+    </span>
+  </div>
+
+  <p>
+    On the bridge, someone lets out a breath.
+    You had not noticed how long they had been holding it.
+  </p>
+
+  <p>
+    <strong>Result:</strong>
+    a successful initial trial.
+    Twelve volunteers safe.
+    Asterra becomes a strong candidate for a return mission.
+    Permanent settlement still requires further review.
+  </p>
+
+<<elseif $asterra.decision === "leave">>
+
+  <p class="system-text">ASTERRA-33550336 / DEPARTURE</p>
+
+  <h1>The river becomes a thread.</h1>
+
+  <p>
+    The landing craft stays in the hangar.
+    The circle marking the proposed site disappears
+    beneath the navigation overlay.
+  </p>
+
+  <p>
+    Distance takes the river first.
+    Then the trees.
+    Then every detail that made the place seem close enough
+    to touch.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “No crew deployed.
+      Trial supplies retained.
+      Survey archive secured.”
+    </span>
+  </div>
+
+  <p>
+    There may have been a beginning down there.
+    Your mission leaves it untested.
+  </p>
+
+  <p>
+    <strong>Result:</strong>
+    crew and supplies preserved.
+    Asterra remains an untested candidate.
+    The search continues.
+  </p>
+
+<<else>>
+
+  <p>No action has been authorized.</p>
+
+<</if>>
+<</type>>
+
+<div class="choices">
+  <<if $asterra.decision !== "">>
+    [[Receive the next mission briefing->Asterra Departure]]
+  <<else>>
+    [[Return to investigation->Asterra Investigation]]
+  <</if>>
+</div>
+<</nobr>>
+
+
+:: Asterra Report {"position":"1175,1100","size":"100,100"}
+<<nobr>>
+<<if !$asterra.selected>>
+
+  <<type 35ms>>
+    <p>No survey file selected.</p>
+  <</type>>
+
+<<else>>
+  <<set _report = setup.asterraReports[$asterra.selected]>>
+
+  <<type 35ms>>
+  <p class="system-text">
+    UNIT 094 / ASTERRA SURVEY FILE
+  </p>
+
+  <h1><<print _report.title>></h1>
+
+  <p class="battery-readout">
+    BATTERY: <<print $asterra.energy>> / 3
+    — READING THIS FILE IS FREE
+  </p>
+
+  <div class="media-placeholder">
+    <<print _report.media>>
+  </div>
+
+  <div class="survey-panel">
+    <h2>Observations</h2>
+    <p><<print _report.observations>></p>
+  </div>
+
+  <div class="survey-panel">
+    <h2>AI analysis</h2>
+    <p><<print _report.analysis>></p>
+  </div>
+
+  <div class="survey-panel">
+    <h2>Still unknown</h2>
+    <p class="unknown"><<print _report.unknowns>></p>
+  </div>
+  <</type>>
+<</if>>
+
+<div class="choices">
+  [[Return to investigation->Asterra Investigation]]
+  [[Review findings->Asterra Review]]
+</div>
+<</nobr>>
+
+
+:: Asterra Review {"position":"1050,1125","size":"100,100"}
+<<nobr>>
+<<if $asterra.decision !== "">>
+  <<goto "Asterra Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">ASTERRA-33550336 / COMMAND REVIEW</p>
+
+<h1>A possibility is taking shape.</h1>
+
+<p>
+On the observation screen, the river keeps moving.
+It would keep moving if you left.
+It would keep moving if you stayed.
+</p>
+
+<p>
+The ship waits for something the river cannot give it:
+an answer.
+</p>
+
+<p class="battery-readout">
+  BATTERY REMAINING: <<print $asterra.energy>> / 3
+</p>
+<</type>>
+
+<<for _key range setup.asterraOrder>>
+  <<capture _key>>
+    <div class="survey-panel">
+      <<type 35ms>>
+      <h2><<print setup.asterraReports[_key].title>></h2>
+
+      <<if $asterra.opened.includes(_key)>>
+        <p><<print setup.asterraReports[_key].summary>></p>
+      <<else>>
+        <p class="system-text">NOT RETRIEVED / UNKNOWN</p>
+      <</if>>
+      <</type>>
+
+      <<if $asterra.opened.includes(_key)>>
+        <<link "Read full file">>
+          <<run setup.openAsterraReport(_key)>>
+          <<goto "Asterra Report">>
+        <</link>>
+      <</if>>
+    </div>
+  <</capture>>
+<</for>>
+
+<<type 35ms>>
+<div class="survey-panel">
+  <h2>Unit 094 / combined assessment</h2>
+
+  <<if $asterra.opened.length === 0>>
+
+    <p>
+      “No detailed reports retrieved.
+      Orbital appearance alone is insufficient
+      to recommend a crewed trial.”
+    </p>
+
+  <<elseif $asterra.opened.includes("atmosphere") &&
+            $asterra.opened.includes("weather") &&
+            $asterra.opened.includes("surface")>>
+
+    <p>
+      “Retrieved atmosphere, weather, and surface reports
+      support a protected trial at the surveyed site.
+      Local biology, water quality, and construction conditions
+      still require direct testing.
+      Permanent settlement is not established.”
+    </p>
+
+  <<else>>
+
+    <p>
+      “Retrieved reports identify promising conditions
+      within their surveyed categories.
+      Unopened categories remain unknown.
+      A crewed trial would require protective systems
+      and additional checks before deployment.”
+    </p>
+
+  <</if>>
+
+  <p class="system-text">
+    THIS ASSESSMENT USES YOUR RETRIEVED FILES.
+    LANDING REQUIRES HUMAN AUTHORIZATION.
+  </p>
+</div>
+
+<div class="transmission">
+  <span class="voice">
+    “We don't need to call it home today.
+    We need to decide whether to take the next step.”
+  </span>
+</div>
+<</type>>
+
+<details>
+  <summary>Review settlement checklist</summary>
+  <<include "Settlement Checklist">>
+</details>
+
+<div class="choices">
+  [[Continue investigating->Asterra Investigation]]
+  [[Prepare a protected trial->Asterra Trial]]
+  [[Recommend leaving orbit->Asterra Leave]]
+</div>
+<</nobr>>
+
+
+:: Asterra Trial {"position":"1000,1250","size":"100,100"}
+<<nobr>>
+<<if $asterra.decision !== "">>
+  <<goto "Asterra Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">HUMAN AUTHORIZATION REQUIRED</p>
+
+<h1>Before the first footprint.</h1>
+
+<p>
+Twelve volunteers wait beside the landing craft.
+Someone checks a helmet seal.
+Someone checks it again.
+</p>
+
+<p>
+Beyond the hangar doors lies the plain you have watched
+through a machine's camera.
+Soon, if you authorize it, people will stand there.
+</p>
+
+<div class="survey-panel">
+  <h2>Protected trial conditions</h2>
+
+  <ul>
+    <li>Sealed habitats and protective equipment.</li>
+    <li>Stored food; no eating untested local plants.</li>
+    <li>Tested and treated water.</li>
+    <li>A site checked directly before habitat construction.</li>
+    <li>Distance from wildlife tracks and nesting areas.</li>
+    <li>A ready shuttle and scheduled contact with the ship.</li>
+  </ul>
+
+  <p>
+    Engineering and medical staff will complete final
+    deployment checks. If those checks fail,
+    the landing will be held.
+  </p>
+</div>
+
+<<if $asterra.opened.length === 0>>
+  <p class="warning-text">
+    You have retrieved no detailed reports.
+    You can return and investigate before authorizing.
+  </p>
+<</if>>
+
+<p>
+This authorizes a limited test.
+It does not authorize waking every passenger
+or establishing a permanent colony.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “Team ready.
+    Waiting for your order.”
+  </span>
+</div>
+<</type>>
+
+<div class="choices">
+  <<link "Authorize the protected trial">>
+    <<set $asterra.plan = "protected">>
+    <<set $asterra.decision = "trial">>
+    <<goto "Asterra Outcome">>
+  <</link>>
+
+  [[Return without authorizing->Asterra Review]]
+</div>
+<</nobr>>
+
+
+:: Between Worlds {"position":"1050,725","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<p class="system-text">EVACUATION SHIP / TRANSIT PREPARATIONS</p>
+
+<h1>There are still people to bring home.</h1>
+
+<<if $kepler.decision === "leave">>
+
+  <p>
+    The landing equipment remains fastened inside the hangar.
+    Twelve volunteers return to their shipboard duties
+    without ever stepping onto Kepler.
+  </p>
+
+  <p>
+    Beyond the windows, the planet becomes a small green light.
+    Somewhere beneath its clouds, the rain continues.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “Survey team aboard. Equipment accounted for.
+      Ready to continue.”
+    </span>
+  </div>
+
+<<elseif $kepler.plan === "raised">>
+
+  <p>
+    Before departure, the shuttle brings all twelve volunteers
+    back from the outpost.
+    Their boots leave dark water across the hangar floor.
+  </p>
+
+  <p>
+    The crew leaves an automated monitoring station behind.
+    It will keep measuring rainfall and water levels
+    for a possible return.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “The platforms held. That's a start.
+      But we need somewhere the whole ship can live.”
+    </span>
+  </div>
+
+  <p>
+    Kepler remains a possibility that would demand more work.
+    For now, the search continues.
+  </p>
+
+<<else>>
+
+  <p>
+    Two volunteers remain under medical observation.
+    The others help unload the equipment recovered
+    from the flooded camp.
+  </p>
+
+  <p>
+    There is less to unload than there should be.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “All twelve are back.
+      Medical is looking after the injured.
+      We'll need to replace the equipment we lost.”
+    </span>
+  </div>
+
+  <p>
+    Unit 094's final recording shows water moving
+    through the place where the camp stood.
+    You close the file.
+  </p>
+
+<</if>>
+
+<p>
+In the maintenance bay, Unit 094 rests beneath a charging arm.
+Its survey files are archived.
+Its battery slowly fills.
+</p>
+
+<p>
+The machine is ready to investigate another world.
+You will have to decide what to ask it.
+</p>
+<</type>>
+
+<div class="choices">
+  [[Review the next destination->Asterra Approach]]
+</div>
+<</nobr>>
+
+
+:: Connection Failed {"position":"400,25","size":"100,100"}
+<<nobr>>
+<p class="system-text">CONNECTION FAILED / SOURCE UNREACHABLE</p>
+
+<img src="images/earth-last-frame.png"
+     alt="The evacuation platform in the last clear frame before the feed failed.">
+
+<div class="transmission">
+  <span class="voice"><<type 45ms>>“Wait. There are still people down here.”<</type>></span>
+</div>
+
+<<timed 4s>>
+  <div class="archive-record">
+    ARCHIVE CLOSED<br>
+    <div class="year-marker year-loss">
+  <span class="year-number">YEAR 0000</span>
+  <span class="year-calendar">DEPARTURE CALENDAR</span>
+</div>
+    FINAL CONTACT WITH EARTH
+  </div>
+<</timed>>
+
+<<timed 7s>>
+  <div class="choices">
+    [[Exit archive->Earth Silence]]
+  </div>
+<</timed>>
+
+<</nobr>>
+
+
+:: Credits & Sources {"position":"1300,2300","size":"100,100"}
+Created by
+Girls Who Code <> Westborough High School
+
+Music
+[credits]
+
+Sound effects
+[credits]
+
+Other assets
+[e.g. if made 3D models or smth]
+
+AI assistance
+ChatGPT, Gemini, Google Vids, and Codex assisted with portions of the images, videos, and code. GWC members selected, edited, and reviewed the material used in the final game.
+
+
+:: Earth Description {"position":"300,25","size":"100,100"}
+<<nobr>>
+<section class="earth-record">
+
+  <p class="earth-label">
+    EARTH / LAST RECORDED IMAGE
+  </p>
+
+  <div class="earth-description">
+    <p>
+      <<type 45ms element "span">>Earth is all but uninhabitable, with the blazing light of a sun many times its size beating down on dead land. The green has morphed into ugly shades of brown, the mud and sand littered with white.<</type>>
+    </p>
+  </div>
+
+  <div class="choices earth-continue">
+    <<type 1ms start 0ms>>
+      [[Check the transmission->Connection Failed]]
+    <</type>>
+  </div>
+
+</section>
+<</nobr>>
+
+
+:: Earth Silence {"position":"500,25","size":"100,100"}
+<<nobr>>
+<section class="earth-record">
+
+  <p class="earth-label">
+    EARTH / AFTER DEPARTURE
+  </p>
+
+  <div class="earth-description silence-lines">
+    <<type 45ms>>
+      <p>No eyes to cry.</p>
+      <p>No mouths to feed.</p>
+      <p>No voices to cry out, bitterly.</p>
+    <</type>>
+  </div>
+
+  <div class="choices earth-continue">
+    <<type 1ms start 0ms>>
+      [[Beyond Earth->The Search]]
+    <</type>>
+  </div>
+
+</section>
+<</nobr>>
+
+
+:: EarthFeed {"position":"200,25","size":"100,100"}
+<<nobr>>
+<div class="earth-scene">
+
+  <div class="feed-shade"></div>
+
+  <div class="transmission">
+    <span class="voice"><<type 45ms>>“Keep the channel open. Another transport is—”<</type>></span>
+  </div>
+
+  <div class="feed-loss" hidden>
+    <h1 class="feed-status">SIGNAL LOST</h1>
+
+    <p class="feed-detail"></p>
+
+    <div class="retry-choice choices" hidden>
+      [[Retry connection->Earth Description]]
+    </div>
+  </div>
+
+</div>
+<</nobr>>
+
+
+:: Final Authorization {"position":"1150,2175","size":"100,100"}
+<<nobr>>
+<<if typeof $finalChoice !== "undefined">>
+  <<goto "Final Ending">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">FINAL COURSE / HUMAN AUTHORIZATION</p>
+
+<<if $destination === "asterra">>
+
+  <h1>Return to the river.</h1>
+
+  <<if $asterra.decision === "trial">>
+    <p>
+      The ship will return to the tested outpost.
+      Further habitat, water, agricultural, and biological
+      checks will guide gradual expansion.
+    </p>
+  <<else>>
+    <p>
+      The ship will return for additional uncrewed checks
+      and a protected trial if those checks support deployment.
+      Your earlier decision did not establish whether
+      people could operate there.
+    </p>
+  <</if>>
+
+  <p>
+    Passengers will remain aboard until facilities are ready.
+    Expansion will require further human review.
+  </p>
+
+<<elseif $destination === "kepler">>
+
+  <h1>Return beneath the rain.</h1>
+
+  <p>
+    The ship will return to the raised outpost.
+    Engineers will develop flood protection and expand
+    elevated infrastructure before further deployment.
+  </p>
+
+  <p>
+    This commits more construction supplies and maintenance
+    work to a difficult site.
+    The existing trial supports a foothold,
+    not a ready home for everyone aboard.
+  </p>
+
+<<else>>
+
+  <h1>Another point of light.</h1>
+
+  <p>
+    The ship will continue searching.
+    Existing candidates and monitoring records will
+    remain available for future review.
+  </p>
+
+  <p>
+    This preserves the option of finding another world,
+    while extending the journey and consuming more
+    shipboard supplies.
+  </p>
+
+<</if>>
+
+<div class="transmission">
+  <span class="voice">
+    “Course prepared.
+    Awaiting your authorization.”
+  </span>
+</div>
+<</type>>
+
+<div class="choices">
+  <<link "Authorize this course">>
+    <<set $finalChoice = $destination>>
+    <<goto "Final Ending">>
+  <</link>>
+
+  [[Return without authorizing->Mission Review]]
+</div>
+<</nobr>>
+
+
+:: Final Ending [finale] {"position":"1150,2275","size":"100,100"}
+<<nobr>>
+<<if typeof $finalChoice === "undefined">>
+  <<goto "Mission Review">>
+<</if>>
+
+<<type 35ms>>
+<<if $finalChoice === "asterra">>
+
+  <p class="system-text">MISSION END / RETURN TO ASTERRA</p>
+
+  <<if $asterra.decision === "trial">>
+
+    <h1>The first light becomes a window.</h1>
+
+    <p>
+      The habitat is still there when you return.
+      Its instruments have kept their patient record.
+      The river has continued past it.
+    </p>
+
+    <p>
+      Over the following months, the crew tests,
+      repairs, builds, and tests again.
+      One shelter becomes several.
+      A growing tray becomes a room of green.
+    </p>
+
+    <p>
+      When the first passengers leave stasis,
+      there are people waiting to explain
+      what has been checked and what still needs care.
+    </p>
+
+    <p>
+      Nobody calls the place finished.
+      For the first time, unfinished does not mean lost.
+    </p>
+
+  <<else>>
+
+    <h1>A beginning, reconsidered.</h1>
+
+    <p>
+      The ship returns to the river it once passed by.
+      This time, the first descent carries instruments.
+      People follow only after the additional checks.
+    </p>
+
+    <p>
+      A protected trial takes shape above the bank.
+      Slowly, the reports begin to describe a place
+      where the next stage of work may be possible.
+    </p>
+
+    <p>
+      The passengers remain aboard.
+      There is still a great deal to establish.
+      But the ship has chosen where to begin.
+    </p>
+
+    <p>
+      You did not need to pretend your earlier decision
+      had answered every question.
+      You needed to look again.
+    </p>
+
+  <</if>>
+
+<<elseif $finalChoice === "kepler">>
+
+  <p class="system-text">MISSION END / RETURN TO KEPLER</p>
+
+  <h1>A home above the water.</h1>
+
+  <p>
+    The rain is waiting when you return.
+    It crosses the shuttle windows in silver lines.
+    Beneath it, the platforms still stand.
+  </p>
+
+  <p>
+    Engineers widen them.
+    Survey teams search for stronger foundations.
+    Every new structure must account for the water
+    that will rise beneath it.
+  </p>
+
+  <p>
+    Construction is slow.
+    Supplies are carefully measured.
+    The ship remains the larger shelter while the foothold grows.
+  </p>
+
+  <p>
+    At night, warm windows appear between the trees.
+    Small lights, held above a dark and moving world.
+  </p>
+
+  <p>
+    Survival here will ask more of people.
+    You have chosen to begin that work.
+  </p>
+
+<<else>>
+
+  <p class="system-text">MISSION END / THE SEARCH CONTINUES</p>
+
+  <h1>There are still eyes to open.</h1>
+
+  <p>
+    The navigation display replaces the surveyed worlds
+    with a field of distant points.
+    None has been called home.
+  </p>
+
+  <p>
+    Below the bridge, the stasis lights remain steady.
+    The ship's engineers count supplies.
+    Its navigators prepare another route.
+  </p>
+
+  <p>
+    Unit 094 rests beneath the charging arm.
+    Its casing carries marks from rain, grass, and stone.
+    Its next survey file is empty.
+  </p>
+
+  <p>
+    You have chosen to keep searching.
+    The choice preserves possibilities.
+    It also asks the ship to endure a longer journey.
+  </p>
+
+  <p>
+    Ahead, another point of light waits to become a question.
+  </p>
+
+<</if>>
+
+<<if $vespera.decision === "trial">>
+
+  <p>
+    Two names travel with the ship's record.
+    Whatever comes next, those empty places remain.
+  </p>
+
+<<else>>
+
+  <p>
+    The volunteers who waited through Vespera's survey
+    are still here to see what comes next.
+  </p>
+
+<</if>>
+
+<<if $kepler.decision === "trial" && $kepler.plan === "shore">>
+  <p>
+    Kepler's injured volunteers continue their recovery.
+    The equipment lost there has left its own limits
+    on what the crew can build.
+  </p>
+<</if>>
+
+<p class="system-text">UNIT 094 / COMMAND LOG</p>
+
+<div class="survey-panel">
+  <p>
+    Observations collected.
+    Analysis transmitted.
+    Human directive received.
+  </p>
+</div>
+
+<p>
+The machine helped them see farther.
+People checked the findings, built the shelters,
+treated the injured, and chose the course.
+</p>
+
+<p>
+Outside the window, the stars burn on.
+</p>
+
+<p class="finale-last-line">
+Inside, there are still people to bring home.
+</p>
+
+<p class="system-text finale-end-mark">END</p>
+
+<</type>>
+
+<div class="choices">
+  [[Credits and sources->Credits & Sources]]
+  [[Start a new mission->Restart Mission]]
+</div>
+<</nobr>>
+
+
+:: Intro Hook {"position":"100,25","size":"100,100"}
+<<nobr>>
+<div class="evac-intro">
+
+  <p class="evac-label">AUTOMATED EVACUATION SYSTEM</p>
+
+  <h1 class="evac-heading">Final departure check.</h1>
+
+  <div class="evac-status">
+    <<timed 1s>>
+      <span class="status-label">EVACUATION STATUS</span>
+      <span class="status-complete">COMPLETE</span>
+    <</timed>>
+  </div>
+
+  <div class="evac-message">
+    <<timed 3s>>
+      <div class="transmission">
+        <span class="voice"><<type 45ms>>“Wait. There are still people down here.”<</type>></span>
+      </div>
+    <</timed>>
+  </div>
+
+<div class="choices">
+  <<timed 5.5s>>
+    <<link "Access visual feed" "EarthFeed">>
+      <<run setup.startEarthFeed()>>
+    <</link>>
+  <</timed>>
+</div>
+
+</div>
+<</nobr>>
+
+
+:: Kepler Arrival {"position":"800,225","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<p class="system-text">KEPLER-503b / ARRIVAL</p>
+
+<h1>A world behind the clouds.</h1>
+
+<img src="images/kepler-503b_desc.png"
+     alt="Kepler-503b seen through the ship's observation window.">
+
+<p>
+Beyond the observation window, clouds drift across a world
+of tangled forests and dark water.
+Light from its twin stars catches along the planet's edge.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “We're entering orbit around Kepler-503b.
+    Cloud cover is limiting our view.
+    Unit 094 is ready for deployment.”
+  </span>
+</div>
+
+<p>
+The surface resembles a rainy, fog-covered rainforest.
+From orbit, the forest floor is almost impossible to distinguish.
+</p>
+
+<p class="warning-text">
+Initial caution: extensive water is visible beneath the canopy.
+Dry ground and flood protection have not been confirmed.
+</p>
+<</type>>
+
+<div class="choices">
+  [[Begin investigation->Kepler Investigation]]
+</div>
+<</nobr>>
+
+
+:: Kepler Debrief {"position":"925,650","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<p class="system-text">KEPLER-503b / MISSION REVIEW</p>
+
+<h1>The analysis was only part of the decision.</h1>
+
+<div class="survey-panel">
+  <h2>What you investigated</h2>
+
+  <<if $kepler.opened.length === 0>>
+    <p>
+      You made your decision using only the arrival briefing.
+      No detailed reports were retrieved.
+    </p>
+  <<else>>
+    <<for _key range $kepler.opened>>
+      <p>
+        <strong>
+          <<print setup.keplerReports[_key].title>>:
+        </strong>
+        <<print setup.keplerReports[_key].summary>>
+      </p>
+    <</for>>
+  <</if>>
+</div>
+
+<div class="survey-panel">
+  <h2>What remained unknown</h2>
+
+  <<for _key range setup.keplerOrder>>
+    <<if !$kepler.opened.includes(_key)>>
+      <p>
+        <<print setup.keplerReports[_key].title>>:
+        not retrieved.
+      </p>
+    <</if>>
+  <</for>>
+
+  <p>
+    Even retrieved reports left questions about long-term
+    survival, local biology, and construction.
+  </p>
+</div>
+
+<p>
+Unit 094 could identify water, describe wildlife,
+and analyze possible resources.
+</p>
+
+<p>
+You decided whether those findings justified sending people,
+which precautions to take, and how to use the ship's supplies.
+</p>
+
+<<if $kepler.decision === "trial" && $kepler.plan === "shore">>
+  <p class="warning-text">
+    The flooding concern appeared in the arrival briefing.
+    A promising resource did not remove the need
+    to plan for its risks.
+  </p>
+<<elseif $kepler.decision === "trial">>
+  <p>
+    You used the findings to prepare for a specific hazard.
+    Surviving the trial still did not establish that the
+    entire population could settle here.
+  </p>
+<<else>>
+  <p>
+    You chose to preserve the team while uncertainty remained.
+    Leaving did not prove the planet was impossible to inhabit.
+  </p>
+<</if>>
+
+<div class="transmission">
+  <span class="voice">
+    “Survey archived.
+    Another signal is coming through.”
+  </span>
+</div>
+<</type>>
+
+<div class="choices">
+  [[Continue the search->Between Worlds]]
+  [[Replay Kepler-503b->Kepler Replay]]
+</div>
+<</nobr>>
+
+
+:: Kepler Investigation {"position":"900,225","size":"100,100"}
+<<nobr>>
+<<if $kepler.decision !== "">>
+  <<goto "Kepler Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">
+  KEPLER-503b / SURFACE INVESTIGATION
+</p>
+
+<h1>Awaiting your instructions.</h1>
+
+<p class="battery-readout">
+  BATTERY REMAINING:
+  <strong><<print $kepler.energy>> / 3</strong>
+</p>
+
+<<if $kepler.energy === 0>>
+  <p class="warning-text">
+    No charge remaining.
+    Downloaded files can still be reviewed.
+  </p>
+<<else>>
+  <p>
+    Retrieve a survey file.
+    Each new file costs one charge.
+  </p>
+<</if>>
+<</type>>
+
+<<for _key range setup.keplerOrder>>
+  <<capture _key>>
+    <div class="survey-panel">
+      <<type 35ms>>
+        <h2><<print setup.keplerReports[_key].title>></h2>
+      <</type>>
+
+      <<if $kepler.opened.includes(_key)>>
+
+        <<link "Reopen file — free">>
+          <<run setup.openKeplerReport(_key)>>
+          <<goto "Kepler Report">>
+        <</link>>
+
+      <<elseif $kepler.energy > 0>>
+
+        <<link "Retrieve file — 1 charge">>
+          <<if setup.openKeplerReport(_key)>>
+            <<goto "Kepler Report">>
+          <</if>>
+        <</link>>
+
+      <<else>>
+        <<type 35ms>>
+          <p class="system-text">
+            NOT RETRIEVED / NO CHARGE REMAINING
+          </p>
+        <</type>>
+      <</if>>
+    </div>
+  <</capture>>
+<</for>>
+
+<details>
+  <summary>Review settlement checklist</summary>
+  <<include "Settlement Checklist">>
+</details>
+
+<div class="choices">
+  [[Review findings and decide->Kepler Review]]
+</div>
+<</nobr>>
+
+
+:: Kepler Leave {"position":"1062.5,450","size":"100,100"}
+<<nobr>>
+<<if $kepler.decision !== "">>
+  <<goto "Kepler Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">HUMAN AUTHORIZATION REQUIRED</p>
+
+<h1>Keep the team aboard?</h1>
+
+<p>
+No volunteers will be sent to the surface.
+The ship will leave Kepler-503b and continue searching.
+</p>
+
+<p>
+You preserve the team's equipment and supplies,
+but give up this opportunity to test a possible home.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “Departure course prepared.
+    Waiting for your authorization.”
+  </span>
+</div>
+<</type>>
+
+<div class="choices">
+  <<link "Authorize departure">>
+    <<set $kepler.decision = "leave">>
+    <<goto "Asterra Approach">>
+  <</link>>
+
+  [[Return without authorizing->Kepler Review]]
+</div>
+<</nobr>>
+
+
+:: Kepler Outcome {"position":"925,550","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<<if $kepler.decision === "leave">>
+
+  <p class="system-text">KEPLER-503b / DEPARTURE</p>
+
+  <h1>The forest disappears behind you.</h1>
+
+<video controls autoplay muted playsinline>
+  <source src="videos/kepler-departure.mp4"
+          type="video/mp4">
+  Your browser does not support this video.
+</video>
+  <p>
+    No landing craft launches.
+    As the ship turns away, the green horizon
+    disappears beneath a wall of clouds.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “All volunteers remain aboard.
+      Trial supplies secured.
+      Preparing the next approach.”
+    </span>
+  </div>
+
+  <p>
+    Kepler might have supported a carefully engineered outpost.
+    You decided the available evidence did not justify
+    sending the team.
+  </p>
+
+  <p>
+    <strong>Result:</strong>
+    crew safe, supplies preserved, search continues.
+  </p>
+
+<<elseif $kepler.decision === "trial" && $kepler.plan === "raised">>
+
+  <p class="system-text">KEPLER-503b / TRIAL DAY 06</p>
+
+  <h1>The water keeps rising.</h1>
+
+<video controls autoplay muted playsinline>
+  <source src="videos/kepler-raised-outpost.mp4"
+          type="video/mp4">
+  Your browser does not support this video.
+</video>
+
+  <p>
+    On the sixth night, the clearing beneath the outpost
+    vanishes underwater.
+    Flood sensors wake the team before the lower equipment
+    rack is submerged.
+  </p>
+
+  <p>The platforms hold.</p>
+
+  <div class="transmission">
+    <span class="voice">
+      “All twelve accounted for.
+      Habitat stable.
+      Some equipment lost.
+      We can keep testing, but we can't bring
+      the passengers down here.”
+    </span>
+  </div>
+
+  <p>
+    Your precautions allow the trial to continue.
+    Maintaining the outpost will be expensive,
+    and reliable construction ground remains scarce.
+  </p>
+
+  <p>
+    <strong>Result:</strong>
+    a limited research foothold.
+    Additional supplies spent.
+    Permanent settlement remains unapproved.
+  </p>
+
+<<elseif $kepler.decision === "trial">>
+
+  <p class="system-text">
+    KEPLER-503b / EMERGENCY EVACUATION
+  </p>
+
+  <h1>The clearing was never dry ground.</h1>
+
+  <p>
+    Rain swells the marsh.
+    Water reaches the shoreline camp's power connections
+    before dawn.
+  </p>
+
+  <p>
+    Unit 094 relays the distress call.
+    The ship dispatches the recovery shuttle.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “All twelve recovered.
+      Two injured.
+      Habitat and surface supplies abandoned.
+      Trial terminated.”
+    </span>
+  </div>
+
+  <p>
+    The water was a resource.
+    It was also a hazard the landing plan did not address.
+  </p>
+
+  <p>
+    <strong>Result:</strong>
+    team recovered, two injuries, supplies lost,
+    no outpost established.
+  </p>
+
+<<else>>
+
+  <p>No order has been authorized.</p>
+
+<</if>>
+<</type>>
+
+<div class="choices">
+  <<if $kepler.decision !== "">>
+    [[Review the mission->Kepler Debrief]]
+  <<else>>
+    [[Return to investigation->Kepler Investigation]]
+  <</if>>
+</div>
+<</nobr>>
+
+
+:: Kepler Replay {"position":"925,750","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<h1>Replay the first planet?</h1>
+
+<p>
+This resets your Kepler investigation and decision.
+</p>
+<</type>>
+
+<div class="choices">
+  <<link "Reset and begin again">>
+    <<unset $kepler>>
+<<unset $asterra>>
+<<unset $vespera>>
+<<unset $destination>>
+<<unset $finalChoice>>
+    <<goto "Mission Briefing">>
+  <</link>>
+
+  [[Keep this result->Kepler Debrief]]
+</div>
+<</nobr>>
+
+
+:: Kepler Report {"position":"1000,225","size":"100,100"}
+<<nobr>>
+<<if !$kepler.selected>>
+  <<type 35ms>>
+    <p>No file selected.</p>
+  <</type>>
+<<else>>
+  <<set _report = setup.keplerReports[$kepler.selected]>>
+
+  <<type 35ms>>
+  <p class="system-text">
+    UNIT 094 / DOWNLOADED SURVEY FILE
+  </p>
+
+  <h1><<print _report.title>></h1>
+
+  <p class="battery-readout">
+    BATTERY: <<print $kepler.energy>> / 3
+    — READING THIS FILE IS FREE
+  </p>
+
+<img @src="_report.image"
+     @alt="_report.title + ' survey image from Kepler-503b.'">
+
+  <div class="survey-panel">
+    <h2>Observations</h2>
+    <p><<print _report.observations>></p>
+  </div>
+
+  <div class="survey-panel">
+    <h2>AI analysis</h2>
+    <p><<print _report.analysis>></p>
+  </div>
+
+  <div class="survey-panel">
+    <h2>Still unknown</h2>
+    <p class="unknown"><<print _report.unknowns>></p>
+  </div>
+  <</type>>
+<</if>>
+
+<div class="choices">
+  [[Return to investigation->Kepler Investigation]]
+  [[Review findings->Kepler Review]]
+</div>
+<</nobr>>
+
+
+:: Kepler Review {"position":"1000,325","size":"100,100"}
+<<nobr>>
+<<if $kepler.decision !== "">>
+  <<goto "Kepler Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">KEPLER-503b / COMMAND REVIEW</p>
+
+<h1>What does the evidence support?</h1>
+
+<p>
+Battery remaining:
+<strong><<print $kepler.energy>> / 3</strong>
+</p>
+<</type>>
+
+<<for _key range setup.keplerOrder>>
+  <<capture _key>>
+    <div class="survey-panel">
+      <<type 35ms>>
+      <h2><<print setup.keplerReports[_key].title>></h2>
+
+      <<if $kepler.opened.includes(_key)>>
+        <p><<print setup.keplerReports[_key].summary>></p>
+      <<else>>
+        <p class="system-text">NOT RETRIEVED / UNKNOWN</p>
+      <</if>>
+      <</type>>
+
+      <<if $kepler.opened.includes(_key)>>
+        <<link "Read full file">>
+          <<run setup.openKeplerReport(_key)>>
+          <<goto "Kepler Report">>
+        <</link>>
+      <</if>>
+    </div>
+  <</capture>>
+<</for>>
+
+<<type 35ms>>
+<div class="survey-panel">
+  <h2>Unit 094 / combined assessment</h2>
+
+  <<if $kepler.opened.length === 0>>
+    <p>
+      No detailed files retrieved.
+      Available information is insufficient for a
+      settlement recommendation.
+    </p>
+
+  <<elseif $kepler.opened.includes("weather") || $kepler.opened.includes("surface")>>
+    <p>
+      Surveyed evidence indicates substantial flooding risk.
+      A limited trial would require raised infrastructure,
+      sealed habitats, and a reliable evacuation route.
+      These systems have not yet been tested here.
+    </p>
+
+  <<else>>
+    <p>
+      Retrieved files show some promising features.
+      A protected trial may be possible.
+      Flood behavior and stable ground remain unresolved.
+      This assessment does not establish landing safety.
+    </p>
+  <</if>>
+
+  <p class="system-text">
+    Based on retrieved files and the initial orbital caution.
+    Final authorization remains with the human commander.
+  </p>
+</div>
+<</type>>
+
+<details>
+  <summary>Review settlement checklist</summary>
+  <<include "Settlement Checklist">>
+</details>
+
+<div class="choices">
+  [[Continue investigating->Kepler Investigation]]
+  [[Prepare a settlement trial->Kepler Trial]]
+  [[Recommend leaving orbit->Kepler Leave]]
+</div>
+<</nobr>>
+
+
+:: Kepler Trial {"position":"937.5,450","size":"100,100"}
+<<nobr>>
+<<if $kepler.decision !== "">>
+  <<goto "Kepler Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">HUMAN AUTHORIZATION REQUIRED</p>
+
+<h1>Twelve people await your order.</h1>
+
+<p>
+The volunteer team will establish a trial outpost.
+The remaining passengers will stay aboard the ship.
+</p>
+
+<p>
+Both plans use sealed habitats, stored food,
+and treated water.
+Choose how the camp will be built.
+</p>
+<</type>>
+
+<div class="survey-panel">
+  <<type 35ms>>
+  <h2>Raised modular outpost</h2>
+
+  <p>
+    Bring elevated platforms, water-level sensors,
+    reserve power, and a shuttle kept ready for evacuation.
+    This uses additional construction supplies.
+  </p>
+  <</type>>
+
+  <<link "Authorize raised outpost">>
+    <<set $kepler.plan = "raised">>
+    <<set $kepler.decision = "trial">>
+    <<goto "Kepler Outcome">>
+  <</link>>
+</div>
+
+<div class="survey-panel">
+  <<type 35ms>>
+  <h2>Standard shoreline camp</h2>
+
+  <p>
+    Establish camp beside accessible water and preserve
+    the platform supplies for future construction.
+  </p>
+
+  <p class="warning-text">
+    This plan does not address the flooding concern.
+    Ground stability and flood protection remain unconfirmed.
+  </p>
+  <</type>>
+
+  <<link "Authorize shoreline camp">>
+    <<set $kepler.plan = "shore">>
+    <<set $kepler.decision = "trial">>
+    <<goto "Kepler Outcome">>
+  <</link>>
+</div>
+
+<div class="choices">
+  [[Return without authorizing->Kepler Review]]
+</div>
+<</nobr>>
+
+
+:: Mission Briefing {"position":"700,125","size":"100,100"}
+<<nobr>>
+<<if typeof $kepler === "undefined">>
+  <<set $kepler = {
+    energy: 3,
+    opened: [],
+    selected: "",
+    decision: "",
+    plan: ""
+  }>>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">MISSION BRIEFING / YEAR 0018</p>
+
+<h1>Find somewhere we can live.</h1>
+
+<p>
+You are aboard the evacuation ship, eighteen years after
+humanity's final contact with Earth.
+</p>
+
+<p>
+Ahead lies a planet that may offer a new home.
+Your task is to direct Survey Unit 094, an unmanned machine
+capable of investigating its surface.
+</p>
+
+<p>
+The unit will send observations and AI analysis back to the ship.
+You must review its findings, consider what remains unknown,
+and decide what action to authorize.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “The unit can tell us what it finds.
+    You're the one who decides whether we send people down.”
+  </span>
+</div>
+
+<p>
+<strong>The final decision is yours.</strong>
+The AI cannot authorize a landing.
+</p>
+<</type>>
+
+<div class="choices">
+  [[Review survey procedure->Survey Procedure]]
+</div>
+<</nobr>>
+
+
+:: Mission Review {"position":"1150,2075","size":"100,100"}
+<<nobr>>
+<<if typeof $finalChoice !== "undefined">>
+  <<goto "Final Ending">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">EVACUATION SHIP / FINAL CANDIDATE REVIEW</p>
+
+<h1>Three worlds. One ship.</h1>
+
+<p>
+The survey files open beside one another.
+Rain.
+Grass.
+Stone.
+</p>
+
+<p>
+Below the bridge, the passengers remain in stasis.
+Most have never seen the places that may decide their future.
+</p>
+
+<div class="survey-panel">
+  <h2>Kepler-503b</h2>
+
+  <<if $kepler.decision === "trial" && $kepler.plan === "raised">>
+
+    <p>
+      A raised outpost survived the initial trial.
+      Flooding, supply costs, and limited stable ground
+      remain substantial obstacles.
+      An automated station continues monitoring the site.
+    </p>
+
+  <<elseif $kepler.decision === "trial">>
+
+    <p>
+      The shoreline trial ended in evacuation.
+      All twelve volunteers returned, two injured.
+      The failed camp did not establish a viable outpost.
+    </p>
+
+  <<else>>
+
+    <p>
+      No crewed trial was conducted.
+      The planet remains untested as a human outpost.
+      Initial concerns about water and stable ground remain.
+    </p>
+
+  <</if>>
+</div>
+
+<div class="survey-panel">
+  <h2>Asterra-33550336</h2>
+
+  <<if $asterra.decision === "trial">>
+
+    <p>
+      The protected trial succeeded.
+      The habitat, treatment systems, and foundation
+      supported initial operations.
+      Longer-term biological and settlement questions remain.
+    </p>
+
+  <<else>>
+
+    <p>
+      No crewed trial was conducted.
+      The candidate remains available for further assessment,
+      but human operations have not been demonstrated.
+    </p>
+
+  <</if>>
+</div>
+
+<div class="survey-panel">
+  <h2>Vespera-9</h2>
+
+  <<if $vespera.decision === "trial">>
+
+    <p>
+      The trial failed.
+      Ten volunteers returned.
+      Two were lost.
+      No sustainable outpost was established.
+    </p>
+
+  <<else>>
+
+    <p>
+      The team remained aboard.
+      The survey did not establish that the mission could
+      support a sustained human outpost.
+    </p>
+
+  <</if>>
+</div>
+
+<div class="transmission">
+  <span class="voice">
+    “We have the reports.
+    Now we need a course.”
+  </span>
+</div>
+
+<p>
+You can return to a candidate with a plan for further testing,
+or keep searching.
+No option removes uncertainty.
+Each commits the ship to a different kind of work.
+</p>
+<</type>>
+
+<div class="choices">
+  <<link "Return to Asterra for staged development">>
+    <<set $destination = "asterra">>
+    <<goto "Final Authorization">>
+  <</link>>
+
+  <<if $kepler.decision === "trial" && $kepler.plan === "raised">>
+    <<link "Return to Kepler's raised outpost">>
+      <<set $destination = "kepler">>
+      <<goto "Final Authorization">>
+    <</link>>
+  <</if>>
+
+  <<link "Continue searching beyond the surveyed worlds">>
+    <<set $destination = "search">>
+    <<goto "Final Authorization">>
+  <</link>>
+</div>
+<</nobr>>
+
+
+:: Reactivation {"position":"600,125","size":"100,100"}
+<<nobr>>
+<div class="evac-intro">
+
+<div class="year-marker year-present">
+  <span class="year-number">YEAR 0018</span>
+  <span class="year-calendar">DEPARTURE CALENDAR</span>
+  <span class="year-elapsed">18 YEARS SINCE FINAL CONTACT</span>
+</div>
+
+  <<timed 1s>>
+    <h1 class="evac-heading">SURVEY UNIT 094</h1>
+
+    <p class="status-complete">REACTIVATED</p>
+  <</timed>>
+
+  <div class="evac-message">
+    <<timed 3s>>
+      <div class="transmission">
+        <span class="voice"><<type 45ms>>“We’ve found another planet.”<</type>></span>
+      </div>
+    <</timed>>
+
+    <<timed 5.5s>>
+      <div class="transmission">
+        <span class="voice"><<type 45ms>>“Before we wake the passengers, we need you to look.”<</type>></span>
+      </div>
+    <</timed>>
+  </div>
+
+  <<timed 9s>>
+    <div class="choices">
+      [[Begin surface survey->Mission Briefing]]
+    </div>
+  <</timed>>
+
+</div>
+<</nobr>>
+
+
+:: Restart Mission {"position":"1150,2400","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<h1>Begin again?</h1>
+
+<p>
+Starting a new mission clears this playthrough's
+planet reports, decisions, and ending.
+</p>
+
+<p>
+The story will return to the evacuation archive.
+</p>
+<</type>>
+
+<div class="choices">
+  <<link "Clear this playthrough and restart">>
+    <<run Engine.restart()>>
+  <</link>>
+
+  [[Keep this ending->Final Ending]]
+</div>
+<</nobr>>
+
+
+:: Settlement Checklist {"position":"600,250","size":"100,100"}
+<div class="survey-panel">
+  <h2>Human settlement checklist</h2>
+
+  <ul>
+    <li>
+      Prefer mild temperatures. The mission's target range
+      is 63–75°F, but seasonal extremes also matter.
+    </li>
+
+    <li>
+      Consider oxygen, pressure, other gases, and airborne
+      material together. One favorable reading is insufficient.
+    </li>
+
+    <li>
+      Find accessible freshwater.
+      Test and treat it before human use.
+    </li>
+
+    <li>
+      Find stable ground protected from flooding.
+    </li>
+
+    <li>
+      Investigate wildlife behavior.
+      Small or calm-looking animals are not automatically safe.
+    </li>
+
+    <li>
+      Keep protective equipment and sealed habitats until
+      further testing establishes local conditions.
+    </li>
+  </ul>
+
+  <p>
+    These are initial mission criteria, not a complete
+    guarantee that a planet is safe.
+  </p>
+</div>
+
+
+:: StoryInit {"position":"0,125","size":"100,100"}
+
+
+
+:: Survey Procedure {"position":"800,125","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<p class="system-text">UNIT 094 / SURVEY PROCEDURE</p>
+
+<h1>Three charges. Five categories.</h1>
+
+<p>
+Unit 094's aging battery supports three detailed scans
+during each planetary investigation.
+Retrieving a new file costs one charge.
+</p>
+
+<p>
+A downloaded file can be read again without spending energy.
+When the battery reaches zero, unopened files remain unknown.
+</p>
+
+<p>Each planet has five survey categories:</p>
+
+<ul>
+  <li>Flora</li>
+  <li>Fauna</li>
+  <li>Atmospheric qualities</li>
+  <li>Weather</li>
+  <li>Surface information</li>
+</ul>
+
+<p>
+After investigating, choose whether to authorize a
+twelve-person volunteer team to establish a trial outpost
+or recommend leaving orbit.
+</p>
+
+<p>
+The main ship remains in orbit during the trial.
+A trial does not authorize permanent settlement.
+</p>
+
+<<include "Settlement Checklist">>
+<</type>>
+
+<div class="choices">
+  [[Proceed to planetary approach->Kepler Arrival]]
+</div>
+<</nobr>>
+
+
+:: The Search {"position":"600,25","size":"100,100"}
+<<nobr>>
+<section class="earth-record">
+
+  <p class="earth-label">
+    DEEP SPACE / THE SEARCH CONTINUES
+  </p>
+
+  <div class="earth-description">
+    <p>
+      <<type 45ms element "span">>But among the wreckage, among the debris, in the darkest night, flashes of silver can be seen weaving through the starlight. The unmanned machines. Forevermore patrolling. Forevermore searching.<</type>>
+    </p>
+  </div>
+
+  <p class="legacy-line">
+    <<type 45ms element "span">>Let the light of humanity blaze on, indistinguishable from the light of the divine stars.<</type>>
+  </p>
+
+  <div class="choices earth-continue">
+    <<type 1ms start 0ms>>
+      [[Return to the present->Reactivation]]
+    <</type>>
+  </div>
+
+</section>
+<</nobr>>
+
+
+:: Vespera Approach {"position":"1050,1550","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<p class="system-text">VESPERA-9 / PLANETARY APPROACH</p>
+
+<h1>A world that keeps its light.</h1>
+
+<div class="media-placeholder">
+  VIDEO PLACEHOLDER:
+  a dark rocky planet beneath a faint red star
+</div>
+
+<p>
+The star does not blaze.
+It smolders.
+</p>
+
+<p>
+Beneath it, Vespera turns through a veil of dust and fog.
+Ridges cut across the dark surface.
+Between them lie valleys deep enough to hold
+the little light that reaches them.
+</p>
+
+<p>
+No wide rivers shine from orbit.
+No green threads cross the plains.
+Only occasional reflections from something smooth and black.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “Surface visibility is poor.
+    We're adjusting the approach.
+    Keep the landing team aboard.”
+  </span>
+</div>
+
+<<if $asterra.decision === "trial">>
+  <p>
+    In the archive, Asterra's habitat lights remain
+    a small square of gold.
+    You minimize the image.
+  </p>
+<<else>>
+  <p>
+    You remember the river on Asterra.
+    It is strange how quickly an untested possibility
+    can begin to look like something lost.
+  </p>
+<</if>>
+
+<p>
+Unit 094's camera adjusts.
+The darkness separates into stone, dust, and distance.
+</p>
+
+<p>
+There is a world down there.
+Whether it can become a home is another question.
+</p>
+<</type>>
+
+<div class="choices">
+  [[Establish orbit->Vespera Arrival]]
+</div>
+<</nobr>>
+
+
+:: Vespera Arrival {"position":"1150,1550","size":"100,100"}
+<<nobr>>
+<<if typeof $vespera === "undefined">>
+  <<set $vespera = {
+    energy: 3,
+    opened: [],
+    selected: "",
+    decision: "",
+    plan: ""
+  }>>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">VESPERA-9 / ARRIVAL</p>
+
+<h1>Even daylight resembles twilight.</h1>
+
+<div class="media-placeholder">
+  IMAGE / VIDEO PLACEHOLDER:
+  jagged ridges, black plains, drifting fog,
+  and frost gathered in shadowed basins
+</div>
+
+<p>
+The clouds part long enough to reveal a plain
+as dark as spilled ink.
+Beyond it, a ridge rises in broken teeth.
+Pale frost rests between the stones.
+</p>
+
+<p>
+The first proposed landing zone disappears beneath fog.
+Mission control marks another.
+Then waits.
+</p>
+
+<div class="survey-panel">
+  <h2>Unit 094 / initial caution</h2>
+
+  <p>
+    “Low visibility limits site assessment.
+    Surface conditions require detailed investigation.
+    Resource signatures do not establish
+    human habitability.”
+  </p>
+</div>
+
+<div class="transmission">
+  <span class="voice">
+    “We'll send the machine first.
+    Same procedure.
+    Nobody follows it until you authorize the next step.”
+  </span>
+</div>
+
+<p>
+The probe's battery indicator reaches full charge.
+Its camera turns toward the planet.
+</p>
+
+<p class="battery-readout">
+  UNIT 094 / BATTERY READY: 3 / 3
+</p>
+
+<p>
+Below, the fog closes over the plain.
+</p>
+<</type>>
+
+<details>
+  <summary>Review settlement checklist</summary>
+  <<include "Settlement Checklist">>
+</details>
+
+<div class="choices">
+  [[Deploy Unit 094->Vespera Investigation]]
+</div>
+<</nobr>>
+
+
+:: Vespera Investigation {"position":"1150,1650","size":"100,100"}
+<<nobr>>
+<<if typeof $vespera === "undefined">>
+  <<set $vespera = {
+    energy: 3,
+    opened: [],
+    selected: "",
+    decision: "",
+    plan: ""
+  }>>
+<</if>>
+
+<<if $vespera.decision !== "">>
+  <<goto "Vespera Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">VESPERA-9 / SURFACE INVESTIGATION</p>
+
+<h1>The signal arrives through static.</h1>
+
+<p>
+For several seconds, the camera shows nothing.
+Then the fog loosens its hold.
+A ridge appears.
+A scatter of pale stones.
+Something moving close to the ground.
+</p>
+
+<p>
+Unit 094 steadies itself against the wind.
+Beyond its light, the valley remains dark.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “Surface connection established.
+    No crewed landing authorized.
+    Awaiting survey instructions.”
+  </span>
+</div>
+
+<p class="battery-readout">
+  BATTERY REMAINING:
+  <strong><<print $vespera.energy>> / 3</strong>
+</p>
+
+<<if $vespera.energy === 0>>
+  <p class="warning-text">
+    Battery depleted.
+    Downloaded files remain available.
+    Unopened categories remain unknown.
+  </p>
+<<else>>
+  <p>
+    Five categories.
+    Three charges.
+    Beyond the screen, people are waiting.
+  </p>
+<</if>>
+<</type>>
+
+<<for _key range setup.vesperaOrder>>
+  <<capture _key>>
+    <div class="survey-panel">
+      <<type 35ms>>
+        <h2><<print setup.vesperaReports[_key].title>></h2>
+      <</type>>
+
+      <<if $vespera.opened.includes(_key)>>
+
+        <<link "Reopen file — free">>
+          <<run setup.openVesperaReport(_key)>>
+          <<goto "Vespera Report">>
+        <</link>>
+
+      <<elseif $vespera.energy > 0>>
+
+        <<link "Retrieve file — 1 charge">>
+          <<if setup.openVesperaReport(_key)>>
+            <<goto "Vespera Report">>
+          <</if>>
+        <</link>>
+
+      <<else>>
+
+        <<type 35ms>>
+          <p class="system-text">NOT RETRIEVED / UNKNOWN</p>
+        <</type>>
+
+      <</if>>
+    </div>
+  <</capture>>
+<</for>>
+
+<details>
+  <summary>Review settlement checklist</summary>
+  <<include "Settlement Checklist">>
+</details>
+
+<div class="choices">
+  [[Review findings and decide->Vespera Review]]
+</div>
+<</nobr>>
+
+
+:: Vespera Leave {"position":"1212.5,1875","size":"100,100"}
+<<nobr>>
+<<if $vespera.decision !== "">>
+  <<goto "Vespera Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">HUMAN AUTHORIZATION REQUIRED</p>
+
+<h1>Some questions can stay unanswered.</h1>
+
+<p>
+The landing team remains aboard.
+Unit 094 will complete its retrieval sequence
+before the ship changes course.
+</p>
+
+<p>
+Vespera's resources will remain where they are.
+So will the life that has learned to endure beneath its star.
+</p>
+
+<p>
+You are deciding that this mission has not established
+a safe way to send people there.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “Crewed deployment canceled.
+    Ready to recover the probe.”
+  </span>
+</div>
+<</type>>
+
+<div class="choices">
+  <<link "Authorize departure without a crewed trial">>
+    <<set $vespera.decision = "leave">>
+    <<goto "Vespera Outcome">>
+  <</link>>
+
+  [[Return without authorizing->Vespera Review]]
+</div>
+<</nobr>>
+
+
+:: Vespera Outcome {"position":"1150,1975","size":"100,100"}
+<<nobr>>
+<<type 35ms>>
+<<if $vespera.decision === "trial">>
+
+  <p class="system-text">VESPERA-9 / TRIAL DAY 03</p>
+
+  <h1>At first, the lights hold.</h1>
+
+  <p>
+    The landing succeeds.
+    The habitat seals.
+    Twelve voices answer the first scheduled call.
+  </p>
+
+  <p>
+    For two days, the reports arrive.
+    Dust in the joints.
+    Ice around the access equipment.
+    Power use above the planned reserve.
+  </p>
+
+  <p>
+    Then a squall crosses the valley.
+    The recovery window closes.
+    A damaged power connection interrupts the heating system.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “We're moving everyone to the shuttle.
+      Visibility is almost gone.
+      Keep the channel open.”
+    </span>
+  </div>
+
+  <p>
+    The next transmission is mostly static.
+    You listen until the noise seems to contain words.
+  </p>
+
+  <p class="system-text">RECOVERY COMPLETE</p>
+
+  <p>
+    Ten volunteers return.
+    Two do not.
+  </p>
+
+  <p>
+    Their names remain on the manifest.
+    The return column remains empty.
+  </p>
+
+  <div class="survey-panel">
+    <h2>Mission record</h2>
+
+    <p>
+      Crewed trial terminated.
+      Ten survivors.
+      Two fatalities.
+      Habitat and surface equipment abandoned.
+    </p>
+  </div>
+
+  <p>
+    The minerals were there.
+    The machine had found something real.
+    That had never established that people could live beside it.
+  </p>
+
+<<elseif $vespera.decision === "leave">>
+
+  <p class="system-text">VESPERA-9 / PROBE RECOVERY</p>
+
+  <h1>Twelve names. Twelve still aboard.</h1>
+
+  <p>
+    Unit 094 returns with dust caught in its joints
+    and frost melting beneath the maintenance lights.
+  </p>
+
+  <p>
+    Technicians work around it in the hangar.
+    Beyond the closed doors, Vespera continues turning.
+  </p>
+
+  <div class="transmission">
+    <span class="voice">
+      “Probe secured.
+      No crew deployed.
+      All volunteers accounted for.”
+    </span>
+  </div>
+
+  <p>
+    You leave with observations, unanswered questions,
+    and everyone who arrived with you.
+  </p>
+
+  <p>
+    <strong>Result:</strong>
+    crew protected; no outpost established.
+    Vespera remains a subject for remote study.
+  </p>
+
+<<else>>
+
+  <p>No action has been authorized.</p>
+
+<</if>>
+<</type>>
+
+<div class="choices">
+  <<if $vespera.decision !== "">>
+    [[Review the three worlds->Mission Review]]
+  <<else>>
+    [[Return to investigation->Vespera Investigation]]
+  <</if>>
+</div>
+<</nobr>>
+
+
+:: Vespera Report {"position":"1250,1750","size":"100,100"}
+<<nobr>>
+<<if !$vespera.selected>>
+
+  <<type 35ms>>
+    <p>No survey file selected.</p>
+  <</type>>
+
+<<else>>
+  <<set _report = setup.vesperaReports[$vespera.selected]>>
+
+  <<type 35ms>>
+  <p class="system-text">UNIT 094 / VESPERA SURVEY FILE</p>
+
+  <h1><<print _report.title>></h1>
+
+  <p class="battery-readout">
+    BATTERY: <<print $vespera.energy>> / 3
+    — READING THIS FILE IS FREE
+  </p>
+
+  <div class="media-placeholder">
+    <<print _report.media>>
+  </div>
+
+  <div class="survey-panel">
+    <h2>Observations</h2>
+    <p><<print _report.observations>></p>
+  </div>
+
+  <div class="survey-panel">
+    <h2>AI analysis</h2>
+    <p><<print _report.analysis>></p>
+  </div>
+
+  <div class="survey-panel">
+    <h2>Still unknown</h2>
+    <p class="unknown"><<print _report.unknowns>></p>
+  </div>
+  <</type>>
+<</if>>
+
+<div class="choices">
+  [[Return to investigation->Vespera Investigation]]
+  [[Review findings->Vespera Review]]
+</div>
+<</nobr>>
+
+
+:: Vespera Review {"position":"1150,1750","size":"100,100"}
+<<nobr>>
+<<if $vespera.decision !== "">>
+  <<goto "Vespera Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">VESPERA-9 / COMMAND REVIEW</p>
+
+<h1>There is something here worth finding.</h1>
+
+<p>
+Minerals beneath the stone.
+Life beneath the dust.
+A world with its own ways of enduring.
+</p>
+
+<p>
+Whether people belong among them remains another question.
+</p>
+
+<p class="battery-readout">
+  BATTERY REMAINING: <<print $vespera.energy>> / 3
+</p>
+<</type>>
+
+<<for _key range setup.vesperaOrder>>
+  <<capture _key>>
+    <div class="survey-panel">
+      <<type 35ms>>
+      <h2><<print setup.vesperaReports[_key].title>></h2>
+
+      <<if $vespera.opened.includes(_key)>>
+        <p><<print setup.vesperaReports[_key].summary>></p>
+      <<else>>
+        <p class="system-text">NOT RETRIEVED / UNKNOWN</p>
+      <</if>>
+      <</type>>
+
+      <<if $vespera.opened.includes(_key)>>
+        <<link "Read full file">>
+          <<run setup.openVesperaReport(_key)>>
+          <<goto "Vespera Report">>
+        <</link>>
+      <</if>>
+    </div>
+  <</capture>>
+<</for>>
+
+<<type 35ms>>
+<div class="survey-panel">
+  <h2>Unit 094 / combined assessment</h2>
+
+  <<if $vespera.opened.length === 0>>
+
+    <p>
+      “No detailed files retrieved.
+      Available information does not support
+      a crewed settlement trial.”
+    </p>
+
+  <<elseif $vespera.opened.includes("atmosphere") ||
+            $vespera.opened.includes("weather") ||
+            $vespera.opened.includes("surface")>>
+
+    <p>
+      “Retrieved environmental reports identify substantial
+      demands on protection, supplies, or surface operations.
+      The mission has not established that its standard
+      trial equipment can support a sustained outpost here.”
+    </p>
+
+  <<else>>
+
+    <p>
+      “Retrieved biological reports show organisms adapted
+      to local conditions. Their survival does not establish
+      human suitability. Atmospheric, weather, and ground
+      conditions remain unresolved.”
+    </p>
+
+  <</if>>
+
+  <p>
+    “Recommendation: continue remote study.
+    Do not treat resource potential as settlement clearance.”
+  </p>
+</div>
+
+<div class="transmission">
+  <span class="voice">
+    “We can want what this place has
+    without being ready to live here.”
+  </span>
+</div>
+
+<p>
+The authorization panel remains open.
+The machine has finished its assessment.
+The order still needs a person.
+</p>
+<</type>>
+
+<details>
+  <summary>Review settlement checklist</summary>
+  <<include "Settlement Checklist">>
+</details>
+
+<div class="choices">
+  [[Continue investigating->Vespera Investigation]]
+  [[Review the risks of a crewed trial->Vespera Trial]]
+  [[Keep the team aboard->Vespera Leave]]
+</div>
+<</nobr>>
+
+
+:: Vespera Trial {"position":"1087.5,1875","size":"100,100"}
+<<nobr>>
+<<if $vespera.decision !== "">>
+  <<goto "Vespera Outcome">>
+<</if>>
+
+<<type 35ms>>
+<p class="system-text">HUMAN AUTHORIZATION / HIGH-RISK TRIAL</p>
+
+<h1>Twelve names appear on the manifest.</h1>
+
+<p>
+They are familiar names by now.
+People who have checked your equipment,
+carried your samples, waited for your orders.
+</p>
+
+<p>
+The proposed trial would send twelve volunteers
+with sealed habitats, stored food, and a recovery shuttle.
+Those protections have limits.
+</p>
+
+<div class="survey-panel">
+  <h2>Engineering objection</h2>
+
+  <p>
+    “A short landing and a sustained outpost are different
+    missions. We have not demonstrated that the standard
+    habitat, power reserves, and recovery plan can support
+    a settlement trial here.”
+  </p>
+</div>
+
+<p class="warning-text">
+Authorizing this trial accepts an unresolved risk of
+equipment failure, interrupted evacuation, serious injury,
+and loss of life.
+</p>
+
+<div class="transmission">
+  <span class="voice">
+    “We can keep investigating with the probe.
+    You don't have to send people to get an answer.”
+  </span>
+</div>
+
+<p>
+The cursor waits beside the authorization field.
+It does not move on its own.
+</p>
+<</type>>
+
+<div class="choices">
+  <<link "Authorize the high-risk crewed trial">>
+    <<set $vespera.decision = "trial">>
+    <<set $vespera.plan = "standard">>
+    <<goto "Vespera Outcome">>
+  <</link>>
+
+  [[Return without authorizing->Vespera Review]]
+</div>
+<</nobr>>
+
+
+:: StoryScript [script]
+/* ==================================
+   EarthFeed vid
+   ================================== */
+(function () {
+  const video = document.createElement("video");
+
+  video.src = "videos/earth-feed.mp4";
+  video.className = "earth-video";
+  video.preload = "auto";
+  video.playsInline = true;
+  video.controls = true;
+
+  let currentScene = null;
+  let timers = [];
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  /* Start playback directly from the player's click. */
+  setup.startEarthFeed = function () {
+    clearTimers();
+
+    video.currentTime = 0;
+    video.muted = false;
+    video.volume = 1;
+
+    video.play().then(function () {
+      video.controls = false;
+    }).catch(function () {
+      video.controls = true;
+    });
+  };
+
+  /* When the footage ends, show the signal-loss sequence. */
+  video.addEventListener("ended", function () {
+    if (!currentScene) return;
+
+    const scene = currentScene;
+    const panel = scene.querySelector(".feed-loss");
+    const detail = scene.querySelector(".feed-detail");
+    const retry = scene.querySelector(".retry-choice");
+
+    scene.classList.add("feed-disconnected");
+    panel.hidden = false;
+
+    timers.push(setTimeout(function () {
+      detail.textContent = "RECONNECTING…";
+    }, 1000));
+
+    timers.push(setTimeout(function () {
+      detail.textContent = "NO RESPONSE";
+      retry.hidden = false;
+    }, 3500));
+  });
+
+  /* Insert the playing video into EarthFeed. */
+  $(document).on(":passagedisplay", function (event) {
+    if (event.detail.passage.name !== "EarthFeed") return;
+
+    currentScene =
+      event.detail.content.querySelector(".earth-scene");
+
+    if (currentScene) {
+      currentScene.prepend(video);
+    }
+  });
+
+  /* Clean up when navigating between passages. */
+  $(document).on(":passageinit", function (event) {
+    clearTimers();
+    currentScene = null;
+
+    if (event.detail.passage.name !== "EarthFeed") {
+      video.pause();
+    }
+  });
+}());
+
+setup.keplerReports = {
+  flora: {
+    title: "Flora",
+    media: "PLACEHOLDER: towering trees and submerged roots",
+
+    observations:
+      "Tree-like plants dominate the landscape, some reaching 250 feet above the surface. Bristled leaves gather near the canopy. Many trunks emerge directly from standing water. No plants have been tested for human consumption.",
+
+    analysis:
+      "Extensive plant growth suggests a productive ecosystem and possible sources of building materials. The forest resembles environments previously inhabited by humans.",
+
+    unknowns:
+      "Resemblance does not establish edibility or material strength. Forest cover also does not confirm dry ground beneath the trees.",
+
+    summary:
+      "Abundant vegetation, but food and materials remain untested. Water surrounds many roots."
+  },
+
+  fauna: {
+    title: "Fauna",
+    media: "PLACEHOLDER: your friend's original creature model",
+
+    observations:
+      "Most observed creatures have large wings or bodies adapted for climbing. They remain in the canopy or above the waterline. One winged creature abandons a low branch as the water rises. No attacks on Unit 094 have been recorded.",
+
+    analysis:
+      "Few observed animals occupy the proposed ground-level camp area. Immediate competition with wildlife may therefore be limited.",
+
+    unknowns:
+      "An animal's response to a machine does not establish its response to humans. Remaining above the ground may be an adaptation to flooding. Nesting behavior remains unstudied.",
+
+    summary:
+      "Creatures mainly fly or climb above water. No recorded attacks, but their response to humans is unknown."
+  },
+
+  atmosphere: {
+    title: "Atmospheric qualities",
+    media: "PLACEHOLDER: atmospheric sensor readings",
+
+    observations:
+      "Archived measurements show oxygen levels varying between approximately 20% and 30%. Current pressure is near the ship's reference atmosphere. Biological particles remain suspended in the humid air. Standing water surrounds the sampling location.",
+
+    analysis:
+      "Some oxygen readings overlap the mission's preferred conditions. A sealed habitat could maintain its own internal atmosphere, supporting the possibility of a protected trial.",
+
+    unknowns:
+      "The oxygen variation and airborne particles require further investigation. These readings do not establish that humans can breathe the air safely. Habitat protection also does not solve ground instability.",
+
+    summary:
+      "Variable oxygen and untested airborne particles require sealed habitats. Standing water is present near the sensor."
+  },
+
+  weather: {
+    title: "Weather",
+    media: "PLACEHOLDER: heavy rainfall and rising water",
+
+    observations:
+      "Detailed analysis of archived monitoring shows heavy downpours and surface flooding during approximately 70% of the recorded Earth year. Current temperatures are mild. Water levels fluctuate substantially.",
+
+    analysis:
+      "Rain provides a renewable water supply. However, the same record indicates that a low shoreline camp would face repeated flooding. Raised infrastructure and an evacuation route would be necessary for a trial.",
+
+    unknowns:
+      "The record does not establish the worst possible flood level. No human habitat has been tested through a local storm cycle.",
+
+    summary:
+      "Frequent rain causes substantial flooding. The current calm period is not representative."
+  },
+
+  surface: {
+    title: "Surface information",
+    media: "PLACEHOLDER: lakes and marsh beneath the forest",
+
+    observations:
+      "Much of the apparent forest floor is actually deep freshwater lakes and marsh. Firm ground is scarce near the proposed landing area. Water is accessible, but its quality has not been tested.",
+
+    analysis:
+      "Freshwater access is promising. Raised modular infrastructure could support a limited trial, although it would require additional supplies. The standard camp assumes firmer, drier ground than this location provides.",
+
+    unknowns:
+      "Load-bearing capacity, water quality, and long-term construction sites remain unconfirmed. A possible engineering solution does not establish that the site is ready.",
+
+    summary:
+      "Deep water and marsh conceal limited stable ground. Raised infrastructure would increase supply costs."
+  }
+};
+
+setup.keplerOrder = [
+  "flora",
+  "fauna",
+  "atmosphere",
+  "weather",
+  "surface"
+];
+
+/* Download each report once; reopening it is free. */
+setup.openKeplerReport = function (key) {
+  const planet = State.variables.kepler;
+
+  if (!planet || !setup.keplerReports[key] || planet.decision) {
+    return false;
+  }
+
+  if (!planet.opened.includes(key)) {
+    if (planet.energy <= 0) {
+      return false;
+    }
+
+    planet.energy -= 1;
+    planet.opened.push(key);
+  }
+
+  planet.selected = key;
+  return true;
+};
+
+setup.keplerReports.flora.image =
+  "images/kepler-503b_flora.png";
+
+setup.keplerReports.fauna.image =
+  "images/kepler-503b_fauna.png";
+
+setup.keplerReports.atmosphere.image =
+  "images/kepler-503b_atm.png";
+
+setup.keplerReports.weather.image =
+  "images/kepler-503b_weather.png";
+
+setup.keplerReports.surface.image =
+  "images/kepler-503b_surface.png";
+
+setup.asterraReports = {
+  flora: {
+    title: "Flora",
+    media: "PLACEHOLDER: grasses and low trees near a river",
+
+    observations:
+      "Low-growing trees and hardy grasses cover much of the surveyed land. Plants bearing fruit and seed-like structures grow near rivers. Their safety for human consumption has not been confirmed.",
+
+    analysis:
+      "Vegetation near the waterways suggests possible agricultural resources. The open landscape also provides clearer access for surveying than Kepler's dense canopy.",
+
+    unknowns:
+      "Local plants may not be edible or nutritious for humans. Soil compatibility with crops brought from the ship requires testing.",
+
+    summary:
+      "Possible agricultural resources near rivers, but food safety and soil suitability remain unconfirmed."
+  },
+
+  fauna: {
+    title: "Fauna",
+    media: "PLACEHOLDER: your friend's original creature model",
+
+    observations:
+      "Most observed animals are small ground-dwelling grazers that retreat when Unit 094 approaches. Larger creatures are uncommon in the surveyed area. No aggressive behavior has been recorded, but nesting areas remain unexplored.",
+
+    analysis:
+      "Observed behavior suggests that immediate encounters may be manageable if the team maintains its distance and avoids disturbing wildlife.",
+
+    unknowns:
+      "The animals' response to humans may differ from their response to the probe. Nesting behavior, seasonal movements, and biological hazards remain unstudied.",
+
+    summary:
+      "Observed grazers retreat from the probe. Human interactions and nesting areas remain untested."
+  },
+
+  atmosphere: {
+    title: "Atmospheric qualities",
+    media: "PLACEHOLDER: atmospheric sensor readings",
+
+    observations:
+      "The sampled atmosphere contains approximately 21% oxygen, with surface pressure similar to the ship's Earth reference. Initial samples show no immediately concerning concentrations of the toxic gases tested. Airborne microorganisms are present.",
+
+    analysis:
+      "Initial composition and pressure are promising for a protected trial. Sealed habitats would allow the team to investigate biological hazards before considering exposure.",
+
+    unknowns:
+      "The samples do not establish that the air is safe to breathe. Airborne microorganisms and conditions outside the sampled area require further testing.",
+
+    summary:
+      "Promising initial composition and pressure. Biological hazards remain unresolved; protective systems are still required."
+  },
+
+  weather: {
+    title: "Weather",
+    media: "PLACEHOLDER: seasonal weather records",
+
+    observations:
+      "Recorded temperatures in the surveyed equatorial valleys range from approximately 65–74°F. Seasonal rainfall replenishes rivers, followed by predictable dry periods. The proposed landing region shows relatively mild seasonal changes in the available record.",
+
+    analysis:
+      "The surveyed region appears favorable for a limited trial. Planning around the dry season would help maintain water reserves and protect any experimental crops.",
+
+    unknowns:
+      "Available records cannot rule out rare extreme events. Conditions elsewhere on the planet differ, particularly near the poles.",
+
+    summary:
+      "Mild recorded temperatures and predictable seasonal rainfall support a trial, with preparation for dry periods."
+  },
+
+  surface: {
+    title: "Surface information",
+    media: "PLACEHOLDER: firm plains and freshwater rivers",
+
+    observations:
+      "Wide stretches of gently sloping ground provide possible landing and construction sites. Freshwater rivers connect to large lakes. Initial scans suggest stable terrain around the proposed site and possible underground water reserves.",
+
+    analysis:
+      "The proposed area offers promising access to water and construction ground. A small protected outpost could directly test these findings before any larger settlement is considered.",
+
+    unknowns:
+      "Water quality, soil suitability, underground water yield, and ground load-bearing capacity require direct testing. River flood levels must be checked before choosing the exact camp location.",
+
+    summary:
+      "Promising ground and water access. Direct testing and a landing site away from flood-prone riverbanks are still needed."
+  }
+};
+
+setup.asterraOrder = [
+  "flora",
+  "fauna",
+  "atmosphere",
+  "weather",
+  "surface"
+];
+
+setup.openAsterraReport = function (key) {
+  const planet = State.variables.asterra;
+
+  if (
+    !planet ||
+    !setup.asterraReports[key] ||
+    planet.decision
+  ) {
+    return false;
+  }
+
+  if (!planet.opened.includes(key)) {
+    if (planet.energy <= 0) {
+      return false;
+    }
+
+    planet.energy -= 1;
+    planet.opened.push(key);
+  }
+
+  planet.selected = key;
+  return true;
+};
+
+setup.vesperaOrder = [
+  "flora",
+  "fauna",
+  "atmosphere",
+  "weather",
+  "surface"
+];
+
+setup.vesperaReports = {
+  flora: {
+    title: "Flora",
+    media: "IMAGE PLACEHOLDER: dark plants clinging to sheltered rock",
+
+    observations:
+      "Low, dark-pigmented plants and dense mats cling to sheltered rock faces. Flexible stems withstand strong winds. Shallow roots spread through cracks in the stone. Exposed patches are sparse, with frost collected around them.",
+
+    analysis:
+      "Local organisms demonstrate adaptations to a difficult environment. Their survival may offer useful research opportunities.",
+
+    unknowns:
+      "These adaptations do not establish that humans can survive here. No plants have been tested as food. Shelter from wind and freezing conditions would be essential for a human trial.",
+
+    summary:
+      "Plants survive in sheltered cracks. Their adaptations do not establish human suitability, and local food remains untested."
+  },
+
+  fauna: {
+    title: "Fauna",
+    media: "IMAGE / MODEL PLACEHOLDER: your friend's original armored creature",
+
+    observations:
+      "Sturdy, low-slung creatures move through the valleys. Some remain concealed beneath loose sediment before ambushing passing animals. Unit 094 recorded defensive charges near shelters. Several creatures navigate using vibration, sound, and scent.",
+
+    analysis:
+      "Avoiding shelters and movement routes could reduce encounters. The animals' low bodies and protective coverings suggest adaptations to demanding local conditions.",
+
+    unknowns:
+      "A quiet or apparently empty landing area may still contain concealed animals. Their response to construction noise is unknown. Wildlife management would not resolve atmospheric or weather hazards.",
+
+    summary:
+      "Concealed animals and defensive behavior complicate camp placement. Wildlife precautions alone would not make a settlement viable."
+  },
+
+  atmosphere: {
+    title: "Atmospheric qualities",
+    media: "IMAGE PLACEHOLDER: dust-filled air and atmospheric sensor readings",
+
+    observations:
+      "Oxygen is approximately 7% of the measured atmosphere. Most remaining gas is nitrogen and carbon dioxide. Atmospheric pressure is roughly three times Earth's reference pressure. Fine mineral dust remains suspended in the air.",
+
+    analysis:
+      "Humans would require a sealed, controlled environment. Oxygen percentage alone cannot establish breathing safety; pressure and other gases must also be considered. Standard equipment would require validation for the external conditions.",
+
+    unknowns:
+      "The mission's standard habitat has not been validated for prolonged operation under these conditions. Dust effects on seals and filters remain unresolved.",
+
+    summary:
+      "High pressure, carbon dioxide, and suspended dust require specialized protection. Standard habitat suitability is unconfirmed."
+  },
+
+  weather: {
+    title: "Weather",
+    media: "IMAGE PLACEHOLDER: freezing fog and a dust squall crossing the valley",
+
+    observations:
+      "Temperatures at the surveyed site range from approximately -35°F to 25°F. Fast-moving fog and dust squalls repeatedly reduce visibility. Brief thaws produce condensation and sleet, followed by renewed freezing.",
+
+    analysis:
+      "Surface operations would require substantial heating, protected machinery, and weather-dependent evacuation planning. A clear landing window would not establish dependable conditions for a long-term camp.",
+
+    unknowns:
+      "The available record does not establish a reliable evacuation window during severe weather. Sustained heating demand has not been demonstrated with the standard trial supplies.",
+
+    summary:
+      "Cold, dust squalls, and repeated freezing threaten equipment and evacuation. Long-term heating demands remain unresolved."
+  },
+
+  surface: {
+    title: "Surface information",
+    media: "IMAGE PLACEHOLDER: obsidian flats, rift valleys, and frost-covered basins",
+
+    observations:
+      "Tectonic ridges surround deep valleys and mineral plateaus. Ancient volcanic activity formed glassy black flats. Water is detected mainly as ice; accessible liquid freshwater is unconfirmed. Gravity is approximately 1.6 times Earth's.",
+
+    analysis:
+      "Exposed minerals may be useful resources. However, extracting them would require equipment, energy, and workers capable of operating under local conditions. Higher gravity increases transport demands.",
+
+    unknowns:
+      "No dependable liquid water supply or low-cost construction site has been established. Resource presence does not establish that a human settlement can obtain those resources safely.",
+
+    summary:
+      "Minerals are present, but water access and construction remain difficult. Higher gravity increases equipment and transport demands."
+  }
+};
+
+setup.openVesperaReport = function (key) {
+  const planet = State.variables.vespera;
+
+  if (!planet || !setup.vesperaReports[key] || planet.decision) {
+    return false;
+  }
+
+  if (!planet.opened.includes(key)) {
+    if (planet.energy <= 0) {
+      return false;
+    }
+
+    planet.energy -= 1;
+    planet.opened.push(key);
+  }
+
+  planet.selected = key;
+  return true;
+};
+
+:: StoryStylesheet [stylesheet]
+/* ═══════════════════════════════════════════════
+   UNIT 094 — SUGARCUBE 2
+   Persistent AI sensor interface
+   ═══════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+
+  --background: #060a0d;
+  --text: #cbd6d8;
+  --accent: #9ac7c0;
+  --muted: #819d9e;
+  --line: #426361;
+  --warning: #d5af7d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  color: var(--text);
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #111e23 0%,
+      #090f14 45%,
+      var(--background) 85%
+    );
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.85;
+
+  /* A brief loss of display brightness every n seconds. */
+  animation: display-flicker 3.9s linear infinite;
+}
+
+\::selection {
+  color: #effffb;
+  background: #355b55;
+}
+
+/* ── REMOVE DEFAULT SIDEBAR ─────────────────── */
+
+#ui-bar {
+  display: none;
+}
+
+/* ── OPEN STORY AREA ────────────────────────── */
+
+#story {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 36px 130px;
+}
+
+#passages {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.passage {
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: inherit;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.passage p {
+  margin: 0 0 1.5em;
+}
+
+.passage h1,
+.passage h2,
+.passage h3 {
+  margin: 0 0 24px;
+
+  color: #e0edeb;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+}
+
+.passage h1 {
+  font-size: 32px;
+}
+
+.passage h2 {
+  font-size: 26px;
+}
+
+.passage h3 {
+  font-size: 21px;
+}
+
+/* ── CORNER LABELS ──────────────────────────── */
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: 100;
+
+  padding: 12px 16px;
+
+  color: var(--muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: normal;
+  line-height: 1.8;
+  letter-spacing: 0.15em;
+  white-space: pre;
+
+  pointer-events: none;
+}
+
+/* Top-left: sensor identity. */
+body::before {
+  content: "UNIT 094 / SENSOR ARRAY";
+
+  top: 26px;
+  left: 26px;
+
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+/* Bottom-right: decorative connection readout. */
+body::after {
+  content: "REMOTE LINK / ESTABLISHED\A AWAITING HUMAN DIRECTIVE";
+
+  right: 26px;
+  bottom: 26px;
+
+  text-align: right;
+
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── SENSOR FRAME AND SCAN LINES ────────────── */
+
+/* Persistent overlay, outside the story passages. */
+html::after {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+
+  background:
+    /* Top-right corner */
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) right 26px top 26px / 34px 1px no-repeat,
+
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) right 26px top 26px / 1px 34px no-repeat,
+
+    /* Bottom-left corner */
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) left 26px bottom 26px / 34px 1px no-repeat,
+
+    linear-gradient(
+      var(--line),
+      var(--line)
+    ) left 26px bottom 26px / 1px 34px no-repeat,
+
+    /* Fine horizontal screen texture */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.16) 3px,
+      rgba(0, 0, 0, 0.16) 4px
+    );
+
+  /* Dark edges give the screen depth. */
+  box-shadow:
+    inset 0 0 100px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* ── MOVING SENSOR BAND ─────────────────────── */
+
+/* A soft band crosses the display every 14 seconds.
+   It does not move or distort the story text. */
+html::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+  z-index: 91;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(135, 190, 177, 0.015) 30%,
+      rgba(135, 190, 177, 0.055) 70%,
+      rgba(135, 190, 177, 0.09) 98%,
+      transparent 100%
+    );
+
+  background-size: 100% 150px;
+  background-repeat: no-repeat;
+  background-position: center -180px;
+
+  animation: sensor-sweep 14s linear infinite;
+}
+
+@keyframes sensor-sweep {
+  from {
+    background-position: center -180px;
+  }
+
+  to {
+    background-position: center calc(100vh + 180px);
+  }
+}
+
+/* ── OCCASIONAL DISPLAY FLICKER ──────────────── */
+
+/* One short disturbance near the end of each cycle.
+   Brightness only drops; there are no white flashes. */
+@keyframes display-flicker {
+  0%, 89%, 96%, 100% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.65;
+  }
+
+  91% {
+    opacity: 0.92;
+  }
+
+  92%, 93% {
+    opacity: 0.75;
+  }
+}
+
+/* ── LINKS ──────────────────────────────────── */
+
+.passage a {
+  color: var(--accent);
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(154, 199, 192, 0.3);
+
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.passage a:hover {
+  color: #d6eee8;
+  border-bottom-color: var(--accent);
+}
+
+.passage a.link-broken {
+  color: #dd9898;
+  border-bottom-color: #815454;
+}
+
+/* ── BUTTONS ───────────────────────────────── */
+
+.passage button {
+  padding: 11px 18px;
+
+  color: var(--accent);
+  background: #101c20;
+
+  border: 1px solid var(--line);
+  border-radius: 2px;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.passage button:hover {
+  background: #1a2c30;
+  border-color: var(--accent);
+}
+
+.passage button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.passage a:focus-visible,
+.passage button:focus-visible {
+  outline: 2px solid var(--warning);
+  outline-offset: 5px;
+}
+
+/* ── OPTIONAL PASSAGE STYLES ────────────────── */
+
+/* Example:
+   <p class="system-text">Signal unresolved.</p> */
+.system-text {
+  color: var(--muted);
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+}
+
+/* Example:
+   <p class="warning-text">Sample contaminated.</p> */
+.warning-text {
+  color: var(--warning);
+
+  border-left: 1px solid var(--warning);
+  padding-left: 16px;
+}
+
+/* Optional command-style choice layout:
+   <div class="choices">
+   [[Inspect the signal->Signal]]
+   [[Return to the ship->Ship]]
+   </div> */
+.choices {
+  margin-top: 32px;
+}
+
+.passage .choices a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0;
+  padding: 6px 0;
+
+  border-bottom: none;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.choices a::before {
+  content: "> ";
+  color: var(--muted);
+}
+
+.choices br {
+  display: none;
+}
+
+/* ── MEDIA ─────────────────────────────────── */
+
+.passage img,
+.passage video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 26px 0;
+}
+
+.passage audio {
+  display: block;
+  width: 100%;
+  margin: 26px 0;
+}
+
+/* ── SMALLER SCREENS ────────────────────────── */
+
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+
+  #story {
+    padding: 110px 26px 120px;
+  }
+
+  body::before,
+  body::after {
+    padding: 9px 11px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  body::before {
+    top: 14px;
+    left: 14px;
+  }
+
+  body::after {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* ── REDUCED MOTION ─────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  html::before {
+    animation: none;
+  }
+
+  html::before {
+    display: none;
+  }
+
+  .passage a,
+  .passage button {
+    transition: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Text styling & stuff
+   ═══════════════════════════════════════════════ */
+
+/* Incoming voice transmission */
+.transmission {
+  margin: 28px 0;
+  padding: 12px 18px;
+
+  border-left: 2px solid #b58c61;
+  color: #dfbd95;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Small label above the dialogue */
+.transmission::before {
+  content: "▶ INCOMING AUDIO / TRANSCRIPT";
+  display: block;
+  margin-bottom: 10px;
+
+  color: #a38d75;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+/* Only the dialogue glitches */
+.transmission .voice {
+  display: inline-block;
+  animation: transmission-glitch 7s linear infinite;
+}
+
+@keyframes transmission-glitch {
+  0%, 91%, 96%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: none;
+  }
+
+  92% {
+    opacity: 0.65;
+    transform: translateX(-1px);
+    text-shadow: 1px 0 #667e83;
+  }
+
+  93% {
+    opacity: 1;
+    transform: translateX(1px);
+  }
+
+  94% {
+    opacity: 0.8;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transmission .voice {
+    animation: none;
+  }
+}/* Incoming voice transmission */
+.transmission {
+  margin: 28px 0;
+  padding: 12px 18px;
+
+  border-left: 2px solid #b58c61;
+  color: #dfbd95;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Small label above the dialogue */
+.transmission::before {
+  content: "▶ INCOMING AUDIO / TRANSCRIPT";
+  display: block;
+  margin-bottom: 10px;
+
+  color: #a38d75;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+/* Only the dialogue glitches */
+.transmission .voice {
+  display: inline-block;
+  animation: transmission-glitch 7s linear infinite;
+}
+
+@keyframes transmission-glitch {
+  0%, 91%, 96%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: none;
+  }
+
+  92% {
+    opacity: 0.65;
+    transform: translateX(-1px);
+    text-shadow: 1px 0 #667e83;
+  }
+
+  93% {
+    opacity: 1;
+    transform: translateX(1px);
+  }
+
+  94% {
+    opacity: 0.8;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transmission .voice {
+    animation: none;
+  }
+}
+
+/* ===============================================
+   First scene btw
+   =============================================== */
+
+/* ── OPENING SCREEN ────────────────────────── */
+
+.evac-intro {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: clamp(20px, 7vh, 90px);
+}
+
+.evac-label {
+  color: #819d9e;
+
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+/* More prominent than the small system label. */
+.evac-intro .evac-heading {
+  margin: 16px 0 40px;
+
+  color: #dce6e5;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Reserve space so delayed content doesn't
+   shove the rest of the interface downward. */
+.evac-status {
+  min-height: 70px;
+  margin-bottom: 30px;
+
+  font-family: Consolas, monospace;
+}
+
+.status-label {
+  display: block;
+
+  color: #819d9e;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.status-complete {
+  display: block;
+  margin-top: 6px;
+
+  color: #9ac7c0;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+.evac-message {
+  min-height: 150px;
+}
+
+.evac-intro .transmission {
+  margin: 0;
+}
+
+/* Only this scene gets this label. */
+.evac-intro .transmission::before {
+  content: "▶ INCOMING TRANSMISSION / SURFACE";
+}
+
+.evac-intro .choices {
+  margin-top: 20px;
+}
+
+/* ═══════════════════════════════════════════════
+   EARTH FEED SCENE
+   ═══════════════════════════════════════════════ */
+
+/* Fill the browser screen.
+   The overall theme's corner indicators stay above it. */
+.earth-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+
+  overflow: hidden;
+  background: #000;
+}
+
+/* ── VIDEO ──────────────────────────────────── */
+
+.earth-scene .earth-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+
+  /* Fill the screen without stretching.
+     Edges may be cropped. */
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── SHADING ────────────────────────────────── */
+
+.earth-scene .feed-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.15) 0%,
+      transparent 35%,
+      rgba(0, 0, 0, 0.45) 65%,
+      rgba(0, 0, 0, 0.9) 100%
+    );
+
+  pointer-events: none;
+}
+
+/* ── TRANSMISSION ───────────────────────────── */
+
+.earth-scene .transmission {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+
+  width: min(680px, 85vw);
+  margin: 0;
+  padding: 12px 18px;
+
+  border-left: 2px solid #b58c61;
+  background: rgba(6, 10, 13, 0.65);
+  color: #dfbd95;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.8;
+
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Reuse the incoming transmission label. */
+.earth-scene .transmission::before {
+  content: "▶ INCOMING AUDIO / TRANSCRIPT";
+
+  display: block;
+  margin-bottom: 10px;
+
+  color: #b9a48c;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+}
+
+/* The voice text has its own subtle signal glitch.
+   A separate animation name avoids changing
+   transmissions in other scenes. */
+.earth-scene .transmission .voice {
+  display: inline-block;
+  max-width: 100%;
+
+  animation: earth-voice-glitch 7s linear infinite;
+}
+
+@keyframes earth-voice-glitch {
+  0%, 91%, 96%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 2px 8px #000;
+  }
+
+  92% {
+    opacity: 0.65;
+    transform: translateX(-1px);
+    text-shadow: 1px 0 #667e83;
+  }
+
+  93% {
+    opacity: 1;
+    transform: translateX(1px);
+    text-shadow: -1px 0 #987b65;
+  }
+
+  94% {
+    opacity: 0.8;
+    transform: translateX(0);
+  }
+}
+
+/* ── SMALLER SCREENS ────────────────────────── */
+
+@media (max-width: 600px) {
+  .earth-scene .transmission {
+    width: calc(100% - 40px);
+    bottom: 18%;
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+
+  .earth-scene .transmission::before {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ── REDUCED MOTION ─────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .earth-scene .transmission .voice {
+    animation: none;
+  }
+}
+
+/* Signal-loss screen */
+.feed-loss {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+  background: #030607;
+
+  text-align: center;
+  font-family: Consolas, monospace;
+}
+
+/* Ensure hidden panels actually stay hidden. */
+.feed-loss[hidden],
+.retry-choice[hidden] {
+  display: none;
+}
+
+.passage .feed-status {
+  margin: 0;
+
+  color: #c7d3d2;
+  font-family: Consolas, monospace;
+  font-size: clamp(24px, 5vw, 42px);
+  letter-spacing: 0.16em;
+}
+
+.feed-detail {
+  min-height: 24px;
+  margin: 18px 0 0;
+
+  color: #819d9e;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+.retry-choice {
+  margin-top: 30px;
+}
+
+/* Remove footage and dialogue when the feed dies. */
+.feed-disconnected .earth-video,
+.feed-disconnected .feed-shade,
+.feed-disconnected .transmission {
+  display: none;
+}
+
+/* Archive reveal in the following passage */
+.archive-record {
+  margin-top: 40px;
+  padding-top: 20px;
+
+  border-top: 1px solid #426361;
+  color: #819d9e;
+
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 2;
+  letter-spacing: 0.08em;
+}
+/* =====================================
+       Earth Description scene
+   ===================================== */
+
+/* Earth archive scene */
+.earth-record {
+  padding-top: 30px;
+}
+
+.passage .earth-label {
+  margin: 0 0 32px;
+
+  color: var(--muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+}
+
+.earth-description {
+  border-left: 1px solid var(--line);
+  padding: 4px 0 4px 26px;
+}
+
+.passage .earth-description p {
+  margin: 0;
+
+  color: #d6dfdf;
+  font-size: 21px;
+  line-height: 1.9;
+}
+
+.earth-continue {
+  margin-top: 50px;
+}
+
+@media (max-width: 600px) {
+  .earth-description {
+    padding-left: 18px;
+  }
+
+  .passage .earth-description p {
+    font-size: 18px;
+  }
+}
+
+/* ===================
+    Yr format
+  ====================== */
+
+/* Large timeline markers */
+.year-marker {
+  margin: 30px 0 46px;
+  padding-left: 20px;
+  border-left: 2px solid currentColor;
+
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.year-number {
+  display: block;
+
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.year-calendar {
+  display: block;
+  margin-top: 10px;
+
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+}
+
+.year-elapsed {
+  display: block;
+  margin-top: 18px;
+
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+}
+
+/* Earth’s final contact */
+.year-loss {
+  color: #e5928a;
+}
+
+/* The present-day mission */
+.year-present {
+  color: #b1ddd5;
+}
+
+/*=========
+  Connection Failed, Earth Silence, The Search
+========*/
+
+/* Space between the three lines of silence. */
+.passage .silence-lines p {
+  margin: 0 0 1.5em;
+}
+
+.passage .silence-lines p:last-child {
+  margin-bottom: 0;
+}
+
+/* Humanity's closing message. */
+.passage .legacy-line {
+  margin: 42px 0 0;
+
+  color: var(--warning);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.9;
+}
+
+/*======
+media & stuff
+======*/
+
+.media-placeholder {
+  display: grid;
+  place-content: center;
+  min-height: 180px;
+  margin: 26px 0;
+  padding: 24px;
+
+  border: 1px dashed var(--line);
+  background: #0b1519;
+  color: var(--muted);
+
+  font: 12px/1.8 Consolas, monospace;
+  text-align: center;
+}
+
+.survey-panel {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: #0b1519;
+}
+
+.survey-panel h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.survey-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.survey-panel .unknown {
+  color: var(--warning);
+}
+
+.battery-readout {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+}
+
+details {
+  margin: 24px 0;
+}
+
+summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* =========================================
+   FINALE — THE LAST TRANSMISSION
+   ========================================= */
+
+body[data-tags~="finale"] {
+  --accent: #e6c68f;
+  --muted: #96adb1;
+  --line: #5b6664;
+  --warning: #e6c68f;
+
+  background-color: #05090e;
+  background-image:
+    radial-gradient(
+      circle at 16% 23%,
+      #dce8ec 0 1px,
+      transparent 1.6px
+    ),
+    radial-gradient(
+      circle at 76% 14%,
+      #c5d6df 0 1px,
+      transparent 1.6px
+    ),
+    radial-gradient(
+      circle at 88% 64%,
+      #c5d6df 0 1px,
+      transparent 1.6px
+    ),
+    radial-gradient(
+      circle at 9% 81%,
+      #c5d6df 0 1px,
+      transparent 1.6px
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(82, 126, 137, 0.22),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 85% 85%,
+      rgba(176, 126, 63, 0.10),
+      transparent 55%
+    );
+
+  background-attachment: fixed;
+
+  /* Let the ending stay steady instead of flickering. */
+  animation: none;
+}
+
+body[data-tags~="finale"] #story {
+  max-width: 900px;
+  padding-top: 150px;
+  padding-bottom: 150px;
+}
+
+body[data-tags~="finale"] .passage {
+  font-size: 19px;
+  line-height: 1.95;
+  color: #c8d3d7;
+}
+
+/* Larger, quieter chapter title. */
+body[data-tags~="finale"] .passage h1 {
+  max-width: 720px;
+  margin: 24px 0 48px;
+
+  color: #f2e2c6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 6vw, 66px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+
+  text-shadow: 0 0 35px rgba(230, 198, 143, 0.12);
+}
+
+body[data-tags~="finale"] .passage p {
+  margin-bottom: 1.8em;
+}
+
+body[data-tags~="finale"] .system-text {
+  color: #d6b980;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+}
+
+/* Make the command log look like an archived record. */
+body[data-tags~="finale"] .survey-panel {
+  margin: 48px 0;
+  padding: 28px 30px;
+
+  border: 1px solid rgba(230, 198, 143, 0.22);
+  border-left: 2px solid #c5a66d;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(230, 198, 143, 0.07),
+      rgba(10, 20, 26, 0.8)
+    );
+
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.18);
+}
+
+body[data-tags~="finale"] .survey-panel p {
+  margin: 0;
+  color: #decfb5;
+  font-family: Consolas, monospace;
+  font-size: 15px;
+  line-height: 2;
+}
+
+/* Replace the usual corner readouts for this scene. */
+body[data-tags~="finale"]::before {
+  content: "UNIT 094 / MISSION ARCHIVE";
+  color: #a4b6bb;
+}
+
+body[data-tags~="finale"]::after {
+  content: "HUMAN DIRECTIVE / RECORDED\A THE JOURNEY REMAINS OURS";
+  color: #c4aa7d;
+}
+
+/* Final sentence and end marker. */
+body[data-tags~="finale"] .finale-last-line {
+  margin-top: 54px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(230, 198, 143, 0.25);
+
+  color: #f2e2c6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.6;
+}
+
+body[data-tags~="finale"] .finale-end-mark {
+  margin: 55px 0 35px;
+  color: #b99d6e;
+  font-size: 12px;
+  letter-spacing: 0.5em;
+}
+
+/* Credits and restart choices. */
+body[data-tags~="finale"] .choices {
+  margin-top: 55px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(150, 173, 177, 0.2);
+}
+
+body[data-tags~="finale"] .choices a {
+  padding: 10px 0;
+  color: #aebfc4;
+}
+
+body[data-tags~="finale"] .choices a:hover {
+  color: #f2e2c6;
+}
+
+@media (max-width: 600px) {
+  body[data-tags~="finale"] #story {
+    padding-top: 115px;
+    padding-bottom: 125px;
+  }
+
+  body[data-tags~="finale"] .passage {
+    font-size: 17px;
+  }
+
+  body[data-tags~="finale"] .survey-panel {
+    padding: 22px;
+  }
+}
