@@ -1818,6 +1818,10 @@ setup.vesperaReports.weather.image =
   "images/Vespera-9_weather.jpeg";
 setup.vesperaReports.surface.image =
   "images/Vespera-9_surface.jpeg";</script><tw-tag name="finale" color="blue"></tw-tag><tw-passagedata pid="1" name="Intro Hook" tags="" position="100,25" size="100,100">&lt;&lt;nobr&gt;&gt;
+
+[[Vespera Report]] 
+[[Asterra Report]] 
+
 &lt;div class=&quot;evac-intro&quot;&gt;
 
   &lt;p class=&quot;evac-label&quot;&gt;AUTOMATED EVACUATION SYSTEM&lt;/p&gt;
@@ -3180,6 +3184,16 @@ an answer.
   [[Recommend leaving orbit-&gt;Asterra Leave]]
 &lt;/div&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="27" name="Asterra Report" tags="" position="1175,1100" size="100,100">&lt;&lt;nobr&gt;&gt;
+
+&lt;&lt;if typeof $asterra === &quot;undefined&quot;&gt;&gt;
+  &lt;&lt;set $asterra = {
+    energy: 3,
+    opened: [],
+    selected: &quot;&quot;,
+    decision: &quot;&quot;,
+    plan: &quot;&quot;
+  }&gt;&gt;
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;if !$asterra.selected&gt;&gt;
 
   &lt;&lt;type 35ms&gt;&gt;
@@ -3201,8 +3215,8 @@ an answer.
     — READING THIS FILE IS FREE
   &lt;/p&gt;
 
-&lt;img @src=&quot;_report.image&quot;
-     @alt=&quot;_report.title + &#39; survey image from Asterra.&#39;&quot;&gt;
+  &lt;img @src=&quot;_report.image&quot;
+       @alt=&quot;_report.title + &#39; survey image from Asterra.&#39;&quot;&gt;
 
   &lt;div class=&quot;survey-panel&quot;&gt;
     &lt;h2&gt;Observations&lt;/h2&gt;
@@ -3219,6 +3233,13 @@ an answer.
     &lt;p class=&quot;unknown&quot;&gt;&lt;&lt;print _report.unknowns&gt;&gt;&lt;/p&gt;
   &lt;/div&gt;
   &lt;&lt;/type&gt;&gt;
+
+&lt;&lt;if $asterra.selected === &quot;fauna&quot;&gt;&gt;
+  &lt;img src=&quot;images/moth.png&quot;
+       alt=&quot;Moth, a creature observed on Asterra.&quot;&gt;
+&lt;&lt;/if&gt;&gt;
+
+
 &lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;choices&quot;&gt;
@@ -3901,6 +3922,16 @@ The order still needs a person.
   [[Keep the team aboard-&gt;Vespera Leave]]
 &lt;/div&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="36" name="Vespera Report" tags="" position="1250,1750" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;if typeof $vespera === &quot;undefined&quot;&gt;&gt;
+  &lt;&lt;set $vespera = {
+    energy: 3,
+    opened: [],
+    selected: &quot;&quot;,
+    decision: &quot;&quot;,
+    plan: &quot;&quot;
+  }&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+
 &lt;&lt;if !$vespera.selected&gt;&gt;
 
   &lt;&lt;type 35ms&gt;&gt;
@@ -3920,8 +3951,8 @@ The order still needs a person.
     — READING THIS FILE IS FREE
   &lt;/p&gt;
 
-&lt;img @src=&quot;_report.image&quot;
-     @alt=&quot;_report.title + &#39; survey image from Vespera.&#39;&quot;&gt;
+  &lt;img @src=&quot;_report.image&quot;
+       @alt=&quot;_report.title + &#39; survey image from Vespera.&#39;&quot;&gt;
 
   &lt;div class=&quot;survey-panel&quot;&gt;
     &lt;h2&gt;Observations&lt;/h2&gt;
@@ -3938,6 +3969,11 @@ The order still needs a person.
     &lt;p class=&quot;unknown&quot;&gt;&lt;&lt;print _report.unknowns&gt;&gt;&lt;/p&gt;
   &lt;/div&gt;
   &lt;&lt;/type&gt;&gt;
+
+&lt;&lt;if $vespera.selected === &quot;fauna&quot;&gt;&gt;
+  &lt;img src=&quot;images/bepis.png&quot;
+       alt=&quot;Bepis, a creature observed on Vespera.&quot;&gt;
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;choices&quot;&gt;

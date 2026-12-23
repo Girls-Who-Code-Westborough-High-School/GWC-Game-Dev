@@ -523,6 +523,16 @@ It means you are choosing not to test it now.
 
 :: Asterra Report {"position":"1175,1100","size":"100,100"}
 <<nobr>>
+
+<<if typeof $asterra === "undefined">>
+  <<set $asterra = {
+    energy: 3,
+    opened: [],
+    selected: "",
+    decision: "",
+    plan: ""
+  }>>
+<</if>>
 <<if !$asterra.selected>>
 
   <<type 35ms>>
@@ -544,8 +554,8 @@ It means you are choosing not to test it now.
     — READING THIS FILE IS FREE
   </p>
 
-<img @src="_report.image"
-     @alt="_report.title + ' survey image from Asterra.'">
+  <img @src="_report.image"
+       @alt="_report.title + ' survey image from Asterra.'">
 
   <div class="survey-panel">
     <h2>Observations</h2>
@@ -562,6 +572,13 @@ It means you are choosing not to test it now.
     <p class="unknown"><<print _report.unknowns>></p>
   </div>
   <</type>>
+
+<<if $asterra.selected === "fauna">>
+  <img src="images/moth.png"
+       alt="Moth, a creature observed on Asterra.">
+<</if>>
+
+
 <</if>>
 
 <div class="choices">
@@ -1268,6 +1285,10 @@ Inside, there are still people to bring home.
 
 :: Intro Hook {"position":"100,25","size":"100,100"}
 <<nobr>>
+
+[[Vespera Report]] 
+[[Asterra Report]] 
+
 <div class="evac-intro">
 
   <p class="evac-label">AUTOMATED EVACUATION SYSTEM</p>
@@ -2739,6 +2760,16 @@ a safe way to send people there.
 
 :: Vespera Report {"position":"1250,1750","size":"100,100"}
 <<nobr>>
+<<if typeof $vespera === "undefined">>
+  <<set $vespera = {
+    energy: 3,
+    opened: [],
+    selected: "",
+    decision: "",
+    plan: ""
+  }>>
+<</if>>
+
 <<if !$vespera.selected>>
 
   <<type 35ms>>
@@ -2758,8 +2789,8 @@ a safe way to send people there.
     — READING THIS FILE IS FREE
   </p>
 
-<img @src="_report.image"
-     @alt="_report.title + ' survey image from Vespera.'">
+  <img @src="_report.image"
+       @alt="_report.title + ' survey image from Vespera.'">
 
   <div class="survey-panel">
     <h2>Observations</h2>
@@ -2776,6 +2807,11 @@ a safe way to send people there.
     <p class="unknown"><<print _report.unknowns>></p>
   </div>
   <</type>>
+
+<<if $vespera.selected === "fauna">>
+  <img src="images/bepis.png"
+       alt="Bepis, a creature observed on Vespera.">
+<</if>>
 <</if>>
 
 <div class="choices">
